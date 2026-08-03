@@ -1,113 +1,71 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
 
-function SignalLine() {
-  // The page's signature element: a restrained sparkline standing in for
-  // "market intelligence" — drawn once on load, never repeated as decoration.
-  const path = 'M0 140 L60 120 L110 150 L170 70 L230 110 L290 40 L350 85 L410 20';
-
-  return (
-    <svg viewBox="0 0 410 170" className="h-full w-full" preserveAspectRatio="none" fill="none">
-      <line x1="0" y1="0" x2="0" y2="170" stroke="#12141B" strokeOpacity="0.08" />
-      <line x1="0" y1="42.5" x2="410" y2="42.5" stroke="#12141B" strokeOpacity="0.06" />
-      <line x1="0" y1="85" x2="410" y2="85" stroke="#12141B" strokeOpacity="0.06" />
-      <line x1="0" y1="127.5" x2="410" y2="127.5" stroke="#12141B" strokeOpacity="0.06" />
-      <motion.path
-        d={path}
-        stroke="#F2B705"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.6, ease: 'easeOut', delay: 0.3 }}
-      />
-    </svg>
-  );
-}
+const Spline = lazy(() => import('@splinetool/react-spline'));
 
 function Hero() {
   return (
-    <section className="border-b border-ink/[0.08] bg-paper">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:gap-8 lg:px-10">
-        <div className="lg:col-span-7">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold"
-          >
-            QuantX / Digital Wealth
-          </motion.p>
+    <section className="relative flex min-h-[calc(100vh-73px)] items-end overflow-hidden bg-brand-black">
+      <div className="absolute inset-0">
+        <Suspense fallback={<div className="absolute inset-0 bg-brand-black" />}>
+          <Spline
+            scene="https://prod.spline.design/Slk6b8kz3LRlKiyk/scene.splinecode"
+            className="h-full w-full"
+          />
+        </Suspense>
+      </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05 }}
-            className="mt-4 font-display text-4xl leading-[1.1] text-ink sm:text-5xl md:text-6xl"
-          >
-            The Intelligence Behind Your Digital Wealth
-          </motion.h1>
+      <div className="absolute inset-0 z-[1] bg-black/30 pointer-events-none" />
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink/70"
-          >
-            QuantX combines artificial intelligence, institutional-grade infrastructure, and
-            disciplined risk management to make digital asset investing simpler, smarter, and
-            more accessible.
-          </motion.p>
+      <div className="relative z-10 w-full max-w-[90%] px-6 pb-10 pt-32 pointer-events-none sm:max-w-md md:px-10 md:pb-10 lg:max-w-2xl">
+        <h1
+          className="mb-2 animate-fade-up text-[clamp(3rem,8vw,6rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.05em] text-white opacity-0 md:mb-4"
+          style={{ animationDelay: '0.2s' }}
+        >
+          QUANT<span className="text-brand-yellow">X</span>
+        </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-4 max-w-xl text-[15px] font-medium text-ink"
-          >
-            AI-powered portfolios. Rules-based risk management. Built for the future of wealth.
-          </motion.p>
+        <p
+          className="mb-3 animate-fade-up text-[clamp(1.125rem,2.5vw,1.875rem)] font-light text-white/80 opacity-0 md:mb-6"
+          style={{ animationDelay: '0.4s' }}
+        >
+          AI-powered portfolios. Rules-based risk management.
+        </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-9 flex flex-wrap gap-3"
-          >
-            <Link
-              to="/register"
-              className="inline-flex items-center rounded-sm bg-ink px-6 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-85"
-            >
-              Get Started
-            </Link>
-            <Link
-              to="/investment-solutions"
-              className="inline-flex items-center rounded-sm border border-ink/15 px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-ink/5"
-            >
-              Explore QuantX
-            </Link>
-          </motion.div>
+        <p
+          className="mb-4 animate-fade-up text-[clamp(0.875rem,1.5vw,1.25rem)] font-light text-white/55 opacity-0 md:mb-8"
+          style={{ animationDelay: '0.55s' }}
+        >
+          QuantX combines artificial intelligence, institutional-grade infrastructure, and
+          disciplined risk management to make digital asset investing simpler, smarter, and more
+          accessible.
+        </p>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-8 max-w-lg text-[12px] leading-relaxed text-slate"
+        <div
+          className="mb-0 flex animate-fade-up flex-wrap gap-3 font-bold opacity-0"
+          style={{ animationDelay: '0.7s' }}
+        >
+          <Link
+            to="/register"
+            className="pointer-events-auto cursor-pointer rounded-sm bg-brand-yellow px-6 py-3 text-sm text-brand-black transition-all hover:brightness-110 active:scale-[0.97] md:px-8 md:py-4"
           >
-            Investing in digital assets involves risk, including the potential loss of capital.
-            Product availability varies by jurisdiction.
-          </motion.p>
+            Get Started
+          </Link>
+          <Link
+            to="/investment-solutions"
+            className="pointer-events-auto cursor-pointer rounded-sm bg-white px-6 py-3 text-sm text-brand-black transition-all hover:brightness-90 active:scale-[0.97] md:px-8 md:py-4"
+          >
+            Explore QuantX
+          </Link>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="h-56 rounded-sm border border-ink/[0.08] bg-paper-raised p-6 sm:h-72 lg:col-span-5 lg:h-80"
+        <p
+          className="mt-4 animate-fade-up text-xs font-light text-white/40 opacity-0 md:mt-6"
+          style={{ animationDelay: '0.85s' }}
         >
-          <SignalLine />
-        </motion.div>
+          Investing in digital assets involves risk, including the potential loss of capital.
+          Product availability varies by jurisdiction.
+        </p>
       </div>
     </section>
   );
