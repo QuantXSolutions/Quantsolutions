@@ -11,11 +11,14 @@ export default {
           yellow: '#F2B705',
           yellowDark: '#CC9900',
           white: '#FFFFFF',
-          offwhite: '#FAFAF8'
-        }
+          offwhite: '#FAFAF8',
+          green: '#9fff00'
+        },
+        'bg-base': '#EDEEF5'
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif']
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'system-ui', 'sans-serif']
       },
       boxShadow: {
         card: '0 2px 10px rgba(0,0,0,0.06)',

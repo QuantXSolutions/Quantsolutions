@@ -8,7 +8,7 @@ function App() {
     <div className="relative flex min-h-screen flex-col bg-brand-offwhite">
       <AmbientBackground />
       <Navbar />
-      <main className="flex-1">
+      <main className="flex-1 pt-24 md:pt-32">
         <AppRoutes />
       </main>
       <Footer />
