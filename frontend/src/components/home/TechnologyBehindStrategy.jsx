@@ -1,67 +1,39 @@
 import { motion } from 'motion/react';
 
-const capabilities = [
-  'Risk Assessment',
-  'Market Analysis',
-  'Portfolio Optimization',
-  'Performance Monitoring',
-  'Opportunity Identification',
-  'Continuous Portfolio Review'
-];
-
 function TechnologyBehindStrategy() {
   return (
-    <section className="bg-white px-6 py-20 sm:py-28">
-      <div className="mx-auto max-w-5xl">
+    <section className="border-t border-ink/[0.08] bg-paper px-6 py-20 sm:py-28 lg:px-10">
+      <div className="mx-auto max-w-3xl text-center">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="font-display text-3xl text-[#1a1a1a] sm:text-4xl"
+          className="font-display text-3xl text-ink sm:text-4xl"
         >
-          Powerful Technology. Human-Centered Purpose.
+          Technology That Works Behind the Scenes
         </motion.h2>
 
-        <motion.div
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="mt-6 max-w-2xl space-y-3 text-[15px] leading-relaxed text-[#1a1a1a]/70"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-ink/70"
         >
-          <p>Technology alone does not create successful outcomes. What matters is how it is used.</p>
-          <p>
-            QuantSolutions uses advanced portfolio intelligence systems to process large amounts
-            of market information, identify emerging opportunities, and support disciplined
-            investment decisions.
-          </p>
-          <p>The goal is not to replace sound investment principles. The goal is to strengthen them.</p>
-        </motion.div>
-
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {capabilities.map((cap, i) => (
-            <motion.div
-              key={cap}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="rounded-xl bg-bg-base px-4 py-4 text-center text-[13px] font-medium text-[#1a1a1a]"
-            >
-              {cap}
-            </motion.div>
-          ))}
-        </div>
+          QuantX combines advanced AI and machine learning with secure infrastructure, portfolio
+          analytics, and institutional-grade integrations. The experience is designed to remain
+          simple for users while sophisticated technology works behind the scenes.
+        </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-10 text-[15px] font-medium text-[#1a1a1a]"
+          className="mt-8 font-display text-xl text-ink"
         >
-          Technology should help investors make better decisions. Not more complicated ones.
+          Simple on the surface. <span className="text-gold">Intelligent underneath.</span>
         </motion.p>
       </div>
     </section>

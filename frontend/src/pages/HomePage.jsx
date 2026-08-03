@@ -1,22 +1,20 @@
 import Hero from '../components/home/Hero.jsx';
-import UncertaintyToConfidence from '../components/home/UncertaintyToConfidence.jsx';
-import HowItWorks from '../components/home/HowItWorks.jsx';
-import WhyTrustUs from '../components/home/WhyTrustUs.jsx';
+import SmartWealthIntro from '../components/home/SmartWealthIntro.jsx';
+import ProfessionalIntelligence from '../components/home/ProfessionalIntelligence.jsx';
+import AudienceSection from '../components/home/AudienceSection.jsx';
 import TechnologyBehindStrategy from '../components/home/TechnologyBehindStrategy.jsx';
-import QuantAIBriefing from '../components/home/QuantAIBriefing.jsx';
-import LongTermThinking from '../components/home/LongTermThinking.jsx';
+import RiskSection from '../components/home/RiskSection.jsx';
 import FinalCTA from '../components/home/FinalCTA.jsx';
 
 function HomePage() {
   return (
-    <div className="bg-bg-base font-sans text-zinc-900 antialiased">
+    <div className="bg-paper font-sans text-ink antialiased">
       <Hero />
-      <UncertaintyToConfidence />
-      <HowItWorks />
-      <WhyTrustUs />
+      <SmartWealthIntro />
+      <ProfessionalIntelligence />
+      <AudienceSection />
       <TechnologyBehindStrategy />
-      <QuantAIBriefing />
-      <LongTermThinking />
+      <RiskSection />
       <FinalCTA />
     </div>
   );

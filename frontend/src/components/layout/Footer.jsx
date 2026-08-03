@@ -9,7 +9,7 @@ function Footer() {
         <div>
           <div className="flex items-center gap-2 text-xl font-bold">
             <span className="text-brand-yellow">Quant</span>
-            <span>Solutions</span>
+            <span>X</span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-gray-400">
             Professional investment management and advisory services built on
@@ -51,7 +51,7 @@ function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-gray-400">
             <li>Strickstrasse 65</li>
             <li>8002 Zürich, Switzerland</li>
-            <li>support@quantsolutions.xyz</li>
+            <li>support@quantx.xyz</li>
             <li>+1 (508) 964-3322</li>
           </ul>
         </div>
@@ -59,7 +59,7 @@ function Footer() {
 
       <div className="border-t border-brand-charcoal py-6">
         <div className="container-page flex flex-col items-center justify-between gap-3 text-xs text-gray-500 sm:flex-row">
-          <p>&copy; {year} QuantSolutions. All rights reserved.</p>
+          <p>&copy; {year} QuantX. All rights reserved.</p>
           <p>Investing involves risk, including possible loss of principal.</p>
         </div>
       </div>

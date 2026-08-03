@@ -14,11 +14,19 @@ export default {
           offwhite: '#FAFAF8',
           green: '#9fff00'
         },
-        'bg-base': '#EDEEF5'
+        'bg-base': '#EDEEF5',
+        // QuantX institutional-fintech palette
+        ink: '#12141B',
+        paper: '#F6F6F4',
+        'paper-raised': '#FFFFFF',
+        gold: '#F2B705',
+        navy: '#16233F',
+        slate: '#6B7280'
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'system-ui', 'sans-serif']
+        display: ['Outfit', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
       },
       boxShadow: {
         card: '0 2px 10px rgba(0,0,0,0.06)',
