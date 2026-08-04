@@ -1,20 +1,16 @@
 import Hero from '../components/home/Hero.jsx';
-import SmartWealthIntro from '../components/home/SmartWealthIntro.jsx';
-import ProfessionalIntelligence from '../components/home/ProfessionalIntelligence.jsx';
-import AudienceSection from '../components/home/AudienceSection.jsx';
-import TechnologyBehindStrategy from '../components/home/TechnologyBehindStrategy.jsx';
-import RiskSection from '../components/home/RiskSection.jsx';
+import InfoSection from '../components/home/InfoSection.jsx';
+import SecurityMarquee from '../components/home/SecurityMarquee.jsx';
+import UseCasesSection from '../components/home/UseCasesSection.jsx';
 import FinalCTA from '../components/home/FinalCTA.jsx';
 
 function HomePage() {
   return (
-    <div className="bg-paper font-sans text-ink antialiased">
+    <div className="flex flex-col bg-app-bg font-sans text-black antialiased">
       <Hero />
-      <SmartWealthIntro />
-      <ProfessionalIntelligence />
-      <AudienceSection />
-      <TechnologyBehindStrategy />
-      <RiskSection />
+      <InfoSection />
+      <SecurityMarquee />
+      <UseCasesSection />
       <FinalCTA />
     </div>
   );

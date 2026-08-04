@@ -1,85 +1,80 @@
-import { useState } from 'react';
+import PageHero from '../components/ui/PageHero.jsx';
+import Accordion from '../components/ui/Accordion.jsx';
 
 const faqs = [
   {
-    question: 'How do I open an account with QuantSolutions?',
+    question: 'What is QuantX?',
     answer:
-      'You can open an account by registering online, completing our onboarding questionnaire, and verifying your identity. Once approved, you can fund your account and begin working with an advisor.'
+      'QuantX is a technology platform designed to power AI-driven digital asset portfolio management. The platform combines artificial intelligence, portfolio analytics, market intelligence, and rules-based risk management to make digital asset investing more accessible and manageable.'
   },
   {
-    question: 'What are the minimum investment requirements?',
-    answer:
-      'Minimums vary by strategy and are discussed during your onboarding consultation, based on the type of account and services you select.'
+    question: 'Is QuantX a bank?',
+    answer: 'No. QuantX is a technology platform and is not a bank.'
   },
   {
-    question: 'How are deposits and withdrawals processed?',
+    question: 'Is QuantX a traditional investment fund?',
     answer:
-      'Deposit and withdrawal requests are submitted through your dashboard and reviewed by our operations team. You will receive confirmation once a request has been processed.'
+      'No. QuantX is not a traditional investment fund or conventional trading platform. It is a technology platform designed to support digital asset portfolio management.'
   },
   {
-    question: 'Is my information kept secure?',
+    question: 'How does QuantX manage risk?',
     answer:
-      'Yes. We use industry-standard encryption, secure authentication, and strict internal access controls to protect your personal and account information.'
+      'QuantX uses rules-based risk controls, portfolio constraints, diversification principles, and continuous monitoring of relevant market and portfolio indicators. These tools are designed to help manage risk, but they cannot eliminate the possibility of investment losses.'
   },
   {
-    question: 'Can I speak with an advisor directly?',
+    question: 'Does QuantX guarantee returns?',
     answer:
-      'Yes. Every client is paired with a dedicated advisor who can be reached through your dashboard or by contacting our support team directly.'
+      'No. QuantX does not guarantee investment returns. Digital assets can be highly volatile, and you may lose some or all of your investment.'
   },
   {
-    question: 'How is performance reported?',
+    question: 'How does QuantX use AI?',
     answer:
-      'Clients receive regular account statements and reporting summarizing account activity, contributions, and withdrawals in clear, plain-language format.'
+      'QuantX uses artificial intelligence and machine learning to support market analysis, portfolio management, risk monitoring, and investment decision processes. AI is used as part of a broader technology and investment framework that includes predefined rules, risk controls, and human oversight.'
+  },
+  {
+    question: 'Who can use QuantX?',
+    answer:
+      'QuantX is designed to serve individual investors, financial advisors, investment professionals, and institutional investors. Access to specific products and services depends on eligibility, jurisdiction, regulatory requirements, and availability.'
+  },
+  {
+    question: 'What types of digital assets does QuantX support?',
+    answer:
+      'The availability of digital assets and investment strategies depends on the products and services offered in each jurisdiction. Please contact QuantX or refer to the relevant product documentation for current availability.'
+  },
+  {
+    question: 'Is QuantX regulated?',
+    answer:
+      'QuantX operates under Swiss law. Licensing and regulatory requirements vary depending on the services provided and the jurisdiction in which users are located. Please refer to our Regulatory Status page for current information.'
+  },
+  {
+    question: 'Are digital assets safe?',
+    answer:
+      'Digital assets involve significant risks, including market volatility, liquidity risk, technology risk, regulatory risk, and the potential loss of capital. QuantX provides technology and risk management tools designed to help users manage digital asset portfolios, but no platform can eliminate investment risk.'
+  },
+  {
+    question: 'How does QuantX protect my information?',
+    answer:
+      'QuantX is designed with security and operational resilience in mind. Our approach includes secure infrastructure, controlled access, multi-factor authentication, secure key management, monitoring, and audit trails.'
+  },
+  {
+    question: 'Can I withdraw my investments at any time?',
+    answer:
+      'Withdrawal availability and terms depend on the specific product, custody arrangements, and applicable regulatory requirements. Please refer to the relevant product terms or contact our support team for more information.'
+  },
+  {
+    question: 'Where is QuantX available?',
+    answer:
+      'QuantX services and products are available only in jurisdictions where they can be legally offered. Availability, eligibility, and regulatory permissions vary by jurisdiction.'
   }
 ];
 
-function FAQItem({ faq, isOpen, onToggle }) {
-  return (
-    <div className="border-b border-gray-200 py-5">
-      <button
-        onClick={onToggle}
-        className="flex w-full items-center justify-between text-left"
-      >
-        <span className="text-base font-semibold text-brand-black">
-          {faq.question}
-        </span>
-        <span className="ml-4 text-xl text-brand-yellow">
-          {isOpen ? '\u2212' : '+'}
-        </span>
-      </button>
-      {isOpen && (
-        <p className="mt-3 text-sm leading-relaxed text-gray-600">{faq.answer}</p>
-      )}
-    </div>
-  );
-}
-
 function FAQPage() {
-  const [openIndex, setOpenIndex] = useState(0);
-
   return (
-    <div>
-      <section className="bg-brand-black text-brand-white section">
-        <div className="container-page">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-yellow">
-            Support
-          </p>
-          <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">
-            Frequently Asked Questions
-          </h1>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-page max-w-3xl">
-          {faqs.map((faq, index) => (
-            <FAQItem
-              key={faq.question}
-              faq={faq}
-              isOpen={openIndex === index}
-              onToggle={() => setOpenIndex(openIndex === index ? -1 : index)}
-            />
-          ))}
+    <div className="bg-app-bg font-sans text-black antialiased">
+      <PageHero eyebrow="Support" heading="Frequently Asked Questions" />
+      <section className="bg-white px-6 py-16 sm:py-20">
+        <div className="mx-auto max-w-3xl">
+          <Accordion items={faqs} />
         </div>
       </section>
     </div>

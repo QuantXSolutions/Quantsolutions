@@ -30,7 +30,7 @@ function StatusBadge({ status }) {
 
 function SummaryCard({ label, value, accent }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-card">
+    <div className="rounded-2xl border border-black/10 bg-white p-6">
       <p className="text-sm font-medium text-gray-500">{label}</p>
       <p className={`mt-2 text-2xl font-bold ${accent || 'text-brand-black'}`}>{value}</p>
     </div>
@@ -99,7 +99,7 @@ function DashboardPage() {
             Welcome{user?.firstName ? `, ${user.firstName}` : ''}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            Here is a summary of your QuantSolutions account.
+            Here is a summary of your QuantX account.
           </p>
         </div>
 

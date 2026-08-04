@@ -1,75 +1,59 @@
-import { Link } from 'react-router-dom';
+import PillButton from '../ui/PillButton.jsx';
+import Marquee from '../ui/Marquee.jsx';
 
-const VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260603_132049_036591b8-6e92-4760-b94c-a7ea6eef315c.mp4';
+const HERO_VIDEO_URL =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_161253_c72b1869-400f-45ed-ac0c-52f68c2ed5bd.mp4';
+
+const capabilities = [
+  'AI Portfolio Intelligence',
+  'Rules-Based Risk Management',
+  'Real-Time Market Data',
+  'Continuous Monitoring',
+  'Institutional-Grade Security',
+  'Human Oversight'
+];
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-73px)] items-end overflow-hidden bg-brand-black">
-      <div className="absolute inset-0">
+    <div className="flex h-[calc(100vh-73px)] flex-col overflow-hidden px-6 pb-6 pt-6">
+      <div
+        className="relative w-full flex-1 overflow-hidden rounded-2xl"
+        style={{ minHeight: 0 }}
+      >
         <video
           autoPlay
-          loop
           muted
+          loop
           playsInline
-          className="h-full w-full object-cover opacity-60"
-          src={VIDEO_URL}
+          className="absolute inset-0 h-full w-full object-cover"
+          src={HERO_VIDEO_URL}
         />
-      </div>
 
-      <div className="absolute inset-0 z-[1] bg-black/30 pointer-events-none" />
-
-      <div className="relative z-10 w-full max-w-[90%] px-6 pb-10 pt-32 pointer-events-none sm:max-w-md md:px-10 md:pb-10 lg:max-w-2xl">
-        <h1
-          className="mb-2 animate-fade-up text-[clamp(3rem,8vw,6rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.05em] text-white opacity-0 md:mb-4"
-          style={{ animationDelay: '0.2s' }}
-        >
-          QUANT<span className="text-brand-yellow">X</span>
-        </h1>
-
-        <p
-          className="mb-3 animate-fade-up text-[clamp(1.125rem,2.5vw,1.875rem)] font-light text-white/80 opacity-0 md:mb-6"
-          style={{ animationDelay: '0.4s' }}
-        >
-          AI-powered portfolios. Rules-based risk management.
-        </p>
-
-        <p
-          className="mb-4 animate-fade-up text-[clamp(0.875rem,1.5vw,1.25rem)] font-light text-white/55 opacity-0 md:mb-8"
-          style={{ animationDelay: '0.55s' }}
-        >
-          QuantX combines artificial intelligence, institutional-grade infrastructure, and
-          disciplined risk management to make digital asset investing simpler, smarter, and more
-          accessible.
-        </p>
-
-        <div
-          className="mb-0 flex animate-fade-up flex-wrap gap-3 font-bold opacity-0"
-          style={{ animationDelay: '0.7s' }}
-        >
-          <Link
-            to="/register"
-            className="pointer-events-auto cursor-pointer rounded-sm bg-brand-yellow px-6 py-3 text-sm text-brand-black transition-all hover:brightness-110 active:scale-[0.97] md:px-8 md:py-4"
+        <div className="relative z-10 flex h-full flex-col items-start justify-start p-8 pt-16 md:p-12 md:pt-20">
+          <h1
+            className="mb-4 max-w-xl text-5xl font-medium leading-tight text-black md:text-6xl"
+            style={{ letterSpacing: '-0.04em' }}
           >
+            Intelligent Wealth
+            <br />
+            Works
+          </h1>
+          <p
+            className="mb-8 max-w-md text-base leading-relaxed text-black/70 md:text-lg"
+          >
+            An AI-powered investment platform built for disciplined portfolio growth and
+            effortless access to digital markets.
+          </p>
+          <PillButton to="/register" size="lg">
             Get Started
-          </Link>
-          <Link
-            to="/investment-solutions"
-            className="pointer-events-auto cursor-pointer rounded-sm bg-white px-6 py-3 text-sm text-brand-black transition-all hover:brightness-90 active:scale-[0.97] md:px-8 md:py-4"
-          >
-            Explore QuantX
-          </Link>
-        </div>
+          </PillButton>
 
-        <p
-          className="mt-4 animate-fade-up text-xs font-light text-white/40 opacity-0 md:mt-6"
-          style={{ animationDelay: '0.85s' }}
-        >
-          Investing in digital assets involves risk, including the potential loss of capital.
-          Product availability varies by jurisdiction.
-        </p>
+          <div className="mt-16 w-full max-w-md md:mt-20">
+            <Marquee items={capabilities} duration={24} />
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
   );
 }
 

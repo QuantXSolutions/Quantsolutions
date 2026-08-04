@@ -12,7 +12,7 @@ function DashboardLayout({ children }) {
   return (
     <div className="container-page section">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="rounded-xl border border-gray-200 bg-white p-4 shadow-card lg:h-fit">
+        <aside className="rounded-2xl border border-black/10 bg-white p-4 lg:h-fit">
           <nav className="flex flex-row gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
             {links.map((link) => (
               <NavLink
@@ -20,10 +20,10 @@ function DashboardLayout({ children }) {
                 to={link.to}
                 end={link.to === '/dashboard'}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-md px-4 py-2.5 text-sm font-medium transition-colors ${
+                  `whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-brand-black text-brand-white'
-                      : 'text-brand-black hover:bg-gray-100'
+                      ? 'bg-black text-white'
+                      : 'text-black hover:bg-black/5'
                   }`
                 }
               >

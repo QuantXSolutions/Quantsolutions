@@ -1,53 +1,18 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth.js';
+import LogoIcon from '../ui/LogoIcon.jsx';
+import PillButton from '../ui/PillButton.jsx';
 
 const navLinks = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
-  { to: '/investment-solutions', label: 'Investment Solutions' },
-  { to: '/our-approach', label: 'Our Approach' },
+  { to: '/about', label: 'About' },
+  { to: '/investment-solutions', label: 'Solutions' },
+  { to: '/our-approach', label: 'Approach' },
   { to: '/faq', label: 'FAQ' }
 ];
-
-function SignalMark() {
-  // Small sparkline mark — the same signature motif used in the Hero,
-  // scaled down as the brand mark instead of a decorative icon.
-  return (
-    <svg width="26" height="18" viewBox="0 0 26 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M1 13L6 8L10 11L15 4L19 9L25 2"
-        stroke="#F2B705"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function HamburgerIcon({ isOpen }) {
-  return (
-    <div className="relative flex h-4 w-6 flex-col justify-between">
-      <motion.span
-        className="block h-[1.5px] w-full bg-ink"
-        animate={isOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
-      />
-      <motion.span
-        className="block h-[1.5px] w-full bg-ink"
-        animate={{ opacity: isOpen ? 0 : 1 }}
-        transition={{ duration: 0.15 }}
-      />
-      <motion.span
-        className="block h-[1.5px] w-full bg-ink"
-        animate={isOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
-      />
-    </div>
-  );
-}
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -65,11 +30,11 @@ function Navbar() {
     : { to: '/register', label: 'Get Started' };
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-ink/[0.08] bg-paper/95">
-      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
-        <Link to="/" className="flex items-center gap-2.5" onClick={() => setIsOpen(false)}>
-          <SignalMark />
-          <span className="font-display text-lg font-medium tracking-tight text-ink">
+    <header className="fixed left-0 top-0 z-50 w-full bg-app-bg px-6 py-5">
+      <nav className="mx-auto flex max-w-[88rem] items-center justify-between">
+        <Link to="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
+          <LogoIcon className="h-7 w-7 text-black" />
+          <span className="text-2xl font-medium tracking-tight text-black">
             Quant<span className="text-gold">X</span>
           </span>
         </Link>
@@ -80,8 +45,8 @@ function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `font-mono text-[12px] uppercase tracking-wide text-slate transition-colors hover:text-ink ${
-                  isActive ? 'text-ink' : ''
+                `text-base font-medium text-gray-700 transition-colors duration-200 hover:text-black ${
+                  isActive ? 'text-black' : ''
                 }`
               }
             >
@@ -91,19 +56,21 @@ function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            to={primaryAction.to}
-            className="hidden items-center rounded-sm bg-ink px-5 py-2.5 text-[13px] font-medium text-paper transition-opacity hover:opacity-85 md:inline-flex"
-          >
-            {primaryAction.label}
-          </Link>
+          <div className="hidden md:inline-flex">
+            <Link
+              to={primaryAction.to}
+              className="rounded-full bg-black px-7 py-2.5 text-base font-medium text-white transition-colors duration-200 hover:bg-gray-800"
+            >
+              {primaryAction.label}
+            </Link>
+          </div>
           <button
             className="inline-flex h-9 w-9 items-center justify-center md:hidden"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
-            <HamburgerIcon isOpen={isOpen} />
+            {isOpen ? <X className="h-5 w-5 text-black" /> : <Menu className="h-5 w-5 text-black" />}
           </button>
         </div>
       </nav>
@@ -115,45 +82,38 @@ function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden border-t border-ink/[0.08] bg-paper md:hidden"
+            className="overflow-hidden md:hidden"
           >
-            <div className="flex flex-col px-6 py-4">
+            <div className="flex flex-col gap-1 pt-4">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.to}
                   to={link.to}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `border-b border-ink/[0.06] py-3 text-sm text-ink ${isActive ? 'font-medium' : ''}`
+                    `border-b border-black/[0.06] py-3 text-base text-black ${isActive ? 'font-medium' : ''}`
                   }
                 >
                   {link.label}
                 </NavLink>
               ))}
-              <div className="mt-4 flex flex-col gap-2">
+              <div className="mt-4 flex flex-col gap-2 pb-2">
                 {isAuthenticated ? (
-                  <button
-                    onClick={handleLogout}
-                    className="w-full rounded-sm bg-ink px-4 py-2.5 text-sm text-paper"
-                  >
+                  <PillButton onClick={handleLogout} arrow={false}>
                     Log out
-                  </button>
+                  </PillButton>
                 ) : (
                   <>
                     <Link
                       to="/login"
                       onClick={() => setIsOpen(false)}
-                      className="w-full rounded-sm border border-ink/15 px-4 py-2.5 text-center text-sm text-ink"
+                      className="w-full rounded-full border border-black/15 px-4 py-2.5 text-center text-sm text-black"
                     >
                       Log in
                     </Link>
-                    <Link
-                      to="/register"
-                      onClick={() => setIsOpen(false)}
-                      className="w-full rounded-sm bg-ink px-4 py-2.5 text-center text-sm text-paper"
-                    >
+                    <PillButton to="/register" onClick={() => setIsOpen(false)} arrow={false}>
                       Get Started
-                    </Link>
+                    </PillButton>
                   </>
                 )}
               </div>

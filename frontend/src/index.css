@@ -7,31 +7,31 @@ html {
 }
 
 body {
-  @apply bg-brand-offwhite text-brand-black font-sans antialiased;
+  @apply bg-app-bg text-black font-sans antialiased;
 }
 
 ::selection {
-  @apply bg-brand-yellow text-brand-black;
+  @apply bg-gold text-black;
 }
 
 .container-page {
-  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-[88rem] px-6 lg:px-10;
 }
 
 .btn {
-  @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center rounded-full px-6 py-2.5 text-sm font-medium transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
 }
 
 .btn-primary {
-  @apply bg-brand-yellow text-brand-black hover:bg-brand-yellowDark;
+  @apply bg-black text-white hover:bg-gray-800;
 }
 
 .btn-secondary {
-  @apply bg-brand-black text-brand-white hover:bg-brand-charcoal;
+  @apply bg-white text-black border border-black/15 hover:bg-gray-50;
 }
 
 .btn-outline {
-  @apply border border-brand-black text-brand-black hover:bg-brand-black hover:text-brand-white;
+  @apply border border-black/20 text-black hover:bg-black hover:text-white;
 }
 
 .section {
@@ -39,11 +39,11 @@ body {
 }
 
 .input-field {
-  @apply w-full rounded-md border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-brand-black placeholder-gray-400 focus:border-brand-yellow focus:outline-none focus:ring-2 focus:ring-brand-yellow/40;
+  @apply w-full rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black placeholder-gray-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
 }
 
 .label-field {
-  @apply mb-1.5 block text-sm font-medium text-brand-black;
+  @apply mb-1.5 block text-sm font-medium text-black;
 }
 
 /* Ambient background blobs — slow, subtle drifting motion behind content */

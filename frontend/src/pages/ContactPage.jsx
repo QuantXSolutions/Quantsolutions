@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Input from '../components/common/Input.jsx';
 import Button from '../components/common/Button.jsx';
 import Alert from '../components/common/Alert.jsx';
+import PageHero from '../components/ui/PageHero.jsx';
 import { isRequired, isValidEmail } from '../utils/validators.js';
 
 function ContactPage() {
@@ -32,48 +33,41 @@ function ContactPage() {
   };
 
   return (
-    <div>
-      <section className="bg-brand-black text-brand-white section">
-        <div className="container-page">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-yellow">
-            Contact Us
-          </p>
-          <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">
-            Speak with our advisory team.
-          </h1>
-        </div>
-      </section>
+    <div className="bg-app-bg font-sans text-black antialiased">
+      <PageHero eyebrow="Contact Us" heading="Speak with our team." />
 
-      <section className="section">
-        <div className="container-page grid grid-cols-1 gap-12 lg:grid-cols-2">
+      <section className="bg-white px-6 py-20 sm:py-24">
+        <div className="mx-auto grid max-w-[88rem] grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-xl font-bold text-brand-black">Get in Touch</h2>
-            <p className="mt-3 text-gray-600">
-              Fill out the form and a member of our team will respond within
-              one business day.
+            <h2 className="text-2xl font-medium text-black">Get in Touch</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-black/65">
+              Fill out the form and a member of our team will respond within one business day.
             </p>
 
-            <div className="mt-8 space-y-5 text-sm text-gray-600">
+            <div className="mt-10 space-y-6 text-[14px] text-black/70">
               <div>
-                <p className="font-semibold text-brand-black">Office Address</p>
-                <p>123 Financial District, Suite 400, New York, NY 10004</p>
+                <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold">
+                  Office Address
+                </p>
+                <p className="mt-1.5">Strickstrasse 65</p>
+                <p>8002 Zürich, Switzerland</p>
               </div>
               <div>
-                <p className="font-semibold text-brand-black">Email</p>
-                <p>support@quantsolutions.com</p>
+                <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold">
+                  Email
+                </p>
+                <p className="mt-1.5">support@quantsolutions.xyz</p>
               </div>
               <div>
-                <p className="font-semibold text-brand-black">Phone</p>
-                <p>+1 (800) 555-0199</p>
-              </div>
-              <div>
-                <p className="font-semibold text-brand-black">Business Hours</p>
-                <p>Monday – Friday, 9:00 AM – 6:00 PM (EST)</p>
+                <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold">
+                  Phone
+                </p>
+                <p className="mt-1.5">+1 (508) 964-3322</p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-card sm:p-8">
+          <div className="rounded-2xl border border-black/10 p-6 sm:p-8">
             {submitted && (
               <div className="mb-5">
                 <Alert variant="success" onClose={() => setSubmitted(false)}>
@@ -120,7 +114,7 @@ function ContactPage() {
                   rows={5}
                   value={form.message}
                   onChange={handleChange}
-                  placeholder="Tell us about your financial goals..."
+                  placeholder="Tell us about your investment goals..."
                   className={`input-field resize-none ${errors.message ? 'border-red-500' : ''}`}
                 />
                 {errors.message && (

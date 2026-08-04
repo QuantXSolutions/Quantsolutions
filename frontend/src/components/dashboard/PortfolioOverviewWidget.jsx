@@ -58,7 +58,7 @@ function PortfolioOverviewWidget() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl bg-brand-black p-8 text-center text-sm text-gray-400 shadow-card">
+      <div className="rounded-2xl bg-black p-8 text-center text-sm text-white/50">
         Loading portfolio overview...
       </div>
     );
@@ -66,7 +66,7 @@ function PortfolioOverviewWidget() {
 
   if (error) {
     return (
-      <div className="rounded-2xl bg-brand-black p-8 text-center text-sm text-red-400 shadow-card">
+      <div className="rounded-2xl bg-black p-8 text-center text-sm text-red-400">
         {error}
       </div>
     );
@@ -75,7 +75,7 @@ function PortfolioOverviewWidget() {
   const hasData = overview && overview.activePlans > 0;
 
   return (
-    <div className="rounded-2xl bg-brand-black p-6 shadow-card sm:p-8">
+    <div className="rounded-2xl bg-black p-6 sm:p-8">
       <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
         <StatBlock label="Active Plans" value={hasData ? overview.activePlans : '—'} />
         <StatBlock

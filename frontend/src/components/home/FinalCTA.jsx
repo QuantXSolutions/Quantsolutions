@@ -1,58 +1,24 @@
-import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
+import PillButton from '../ui/PillButton.jsx';
 
 function FinalCTA() {
   return (
-    <section className="bg-ink px-6 py-24 text-paper sm:py-32 lg:px-10">
+    <section className="bg-black px-6 py-24 text-white md:py-32">
       <div className="mx-auto max-w-2xl text-center">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="font-display text-3xl sm:text-4xl"
+        <h2
+          className="text-4xl font-medium leading-tight md:text-5xl"
+          style={{ letterSpacing: '-0.03em' }}
         >
           The Future of Digital Wealth Is Intelligent
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mx-auto mt-6 max-w-lg text-[15px] leading-relaxed text-paper/70"
-        >
-          Digital assets are changing the way people think about investing and wealth creation.
-          QuantX is building the technology to help more people navigate this evolving financial
-          landscape with greater clarity, structure, and confidence.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 font-display text-xl"
-        >
-          The future of wealth management is digital.
-          <br />
-          The intelligence behind it is <span className="text-gold">QuantX</span>.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-10"
-        >
-          <Link
-            to="/register"
-            className="inline-flex items-center rounded-sm bg-gold px-7 py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
-          >
+        </h2>
+        <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-white/60">
+          QuantX is building the technology to help more people navigate digital assets with
+          greater clarity, structure, and confidence.
+        </p>
+        <div className="mt-10 flex justify-center">
+          <PillButton to="/register" variant="white">
             Get Started
-          </Link>
-        </motion.div>
+          </PillButton>
+        </div>
       </div>
     </section>
   );

@@ -15,6 +15,7 @@ export default {
           green: '#9fff00'
         },
         'bg-base': '#EDEEF5',
+        'app-bg': '#F5F5F5',
         // QuantX institutional-fintech palette
         ink: '#12141B',
         paper: '#F6F6F4',
@@ -24,8 +25,8 @@ export default {
         slate: '#6B7280'
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Outfit', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Manrope', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
       },
       boxShadow: {
@@ -40,11 +41,16 @@ export default {
         'fade-in': {
           '0%': { opacity: 0 },
           '100%': { opacity: 1 }
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' }
         }
       },
       animation: {
         'fade-up': 'fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'fade-in': 'fade-in 0.5s ease-out forwards'
+        'fade-in': 'fade-in 0.5s ease-out forwards',
+        marquee: 'marquee 26s linear infinite'
       }
     }
   },
