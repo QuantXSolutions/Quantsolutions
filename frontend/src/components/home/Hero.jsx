@@ -1,18 +1,20 @@
-import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 
-const Spline = lazy(() => import('@splinetool/react-spline'));
+const VIDEO_URL =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260603_132049_036591b8-6e92-4760-b94c-a7ea6eef315c.mp4';
 
 function Hero() {
   return (
     <section className="relative flex min-h-[calc(100vh-73px)] items-end overflow-hidden bg-brand-black">
       <div className="absolute inset-0">
-        <Suspense fallback={<div className="absolute inset-0 bg-brand-black" />}>
-          <Spline
-            scene="https://prod.spline.design/Slk6b8kz3LRlKiyk/scene.splinecode"
-            className="h-full w-full"
-          />
-        </Suspense>
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-cover opacity-60"
+          src={VIDEO_URL}
+        />
       </div>
 
       <div className="absolute inset-0 z-[1] bg-black/30 pointer-events-none" />
