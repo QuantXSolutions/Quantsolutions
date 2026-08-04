@@ -58,7 +58,7 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 function InvestmentSolutionsPage() {
   return (
-    <div className="bg-app-bg font-sans text-black antialiased">
+    <div className="bg-app-bg font-sans text-white antialiased">
       <PageHero eyebrow="Investment Solutions" heading="Digital Wealth Management, Built Around Your Goals">
         <p>
           QuantX provides technology designed to help individuals and institutions access and
@@ -71,13 +71,13 @@ function InvestmentSolutionsPage() {
         </p>
       </PageHero>
 
-      <section className="border-b border-black/[0.08] bg-white px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-white/[0.03] px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-[88rem]">
           <Reveal>
             <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold">
               For Retail Investors
             </p>
-            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-black/70">
+            <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-white/65">
               Access technology and portfolio management capabilities that have traditionally
               been more accessible to high-net-worth individuals and institutions. QuantX is
               designed to make digital asset portfolio management simpler and more intuitive,
@@ -93,10 +93,10 @@ function InvestmentSolutionsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.55, delay: i * 0.08 }}
-                className="rounded-2xl border border-black/10 p-7"
+                className="rounded-2xl border border-white/10 p-7"
               >
-                <h3 className="text-lg font-medium text-black">{mode.title}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-black/65">
+                <h3 className="text-lg font-medium text-white">{mode.title}</h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-white/60">
                   {mode.description}
                 </p>
               </motion.div>

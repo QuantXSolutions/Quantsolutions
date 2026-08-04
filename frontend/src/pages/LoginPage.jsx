@@ -50,8 +50,8 @@ function LoginPage() {
   return (
     <div className="section">
       <div className="container-page flex justify-center">
-        <div className="w-full max-w-md rounded-2xl border border-black/10 bg-white p-8">
-          <h1 className="text-2xl font-medium text-black">Welcome Back</h1>
+        <div className="w-full max-w-md rounded-2xl border border-white/10 bg-app-surface p-8">
+          <h1 className="text-2xl font-medium text-white">Welcome Back</h1>
           <p className="mt-1 text-sm text-gray-500">
             Log in to access your QuantX dashboard.
           </p>
@@ -92,7 +92,7 @@ function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-gray-500">
             Don&apos;t have an account?{' '}
-            <Link to="/register" className="font-medium text-black hover:text-gold">
+            <Link to="/register" className="font-medium text-white hover:text-gold">
               Create one
             </Link>
           </p>

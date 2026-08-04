@@ -1,8 +1,6 @@
+import { Fingerprint, Sparkles } from 'lucide-react';
 import PillButton from '../ui/PillButton.jsx';
 import Marquee from '../ui/Marquee.jsx';
-
-const HERO_VIDEO_URL =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_161253_c72b1869-400f-45ed-ac0c-52f68c2ed5bd.mp4';
 
 const capabilities = [
   'AI Portfolio Intelligence',
@@ -15,45 +13,52 @@ const capabilities = [
 
 function Hero() {
   return (
-    <div className="flex h-[calc(100vh-73px)] flex-col overflow-hidden px-6 pb-6 pt-6">
+    <section className="relative flex min-h-[calc(100vh-73px)] flex-col items-center justify-center overflow-hidden bg-app-bg px-6 py-24 text-center">
       <div
-        className="relative w-full flex-1 overflow-hidden rounded-2xl"
-        style={{ minHeight: 0 }}
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20"
+        style={{ background: 'radial-gradient(circle, #F2B705 0%, transparent 70%)' }}
+      />
+
+      <h1
+        className="relative max-w-4xl text-4xl font-medium leading-[1.15] text-white/40 sm:text-6xl md:text-7xl"
+        style={{ letterSpacing: '-0.03em' }}
       >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 h-full w-full object-cover"
-          src={HERO_VIDEO_URL}
-        />
+        The intelligence
+        <br />
+        behind your wealth
+        <br />
+        <span className="inline-flex items-center gap-3 align-middle text-white sm:gap-4">
+          is
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/40 bg-gold/10 sm:h-14 sm:w-14">
+            <Fingerprint className="h-6 w-6 text-gold sm:h-7 sm:w-7" />
+          </span>
+          discipline
+          <span className="text-white/40">+</span>
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-gold/40 bg-gold/10 sm:h-14 sm:w-14">
+            <Sparkles className="h-6 w-6 text-gold sm:h-7 sm:w-7" />
+          </span>
+          AI
+        </span>
+      </h1>
 
-        <div className="relative z-10 flex h-full flex-col items-start justify-start p-8 pt-16 md:p-12 md:pt-20">
-          <h1
-            className="mb-4 max-w-xl text-5xl font-medium leading-tight text-black md:text-6xl"
-            style={{ letterSpacing: '-0.04em' }}
-          >
-            Intelligent Wealth
-            <br />
-            Works
-          </h1>
-          <p
-            className="mb-8 max-w-md text-base leading-relaxed text-black/70 md:text-lg"
-          >
-            An AI-powered investment platform built for disciplined portfolio growth and
-            effortless access to digital markets.
-          </p>
-          <PillButton to="/register" size="lg">
-            Get Started
-          </PillButton>
+      <p className="relative mt-10 max-w-lg text-base leading-relaxed text-white/55 sm:text-lg">
+        We help you grow your digital wealth, monitor your risk, and stay disciplined with
+        AI-guided, rules-based portfolio management.
+      </p>
 
-          <div className="mt-16 w-full max-w-md md:mt-20">
-            <Marquee items={capabilities} duration={24} />
-          </div>
-        </div>
+      <div
+        className="relative mt-10 rounded-full"
+        style={{ boxShadow: '0 0 40px 0 rgba(242, 183, 5, 0.25)' }}
+      >
+        <PillButton to="/register" arrow={false} className="px-9 py-3.5 text-base">
+          Get Started
+        </PillButton>
       </div>
-    </div>
+
+      <div className="relative mt-20 w-full max-w-md">
+        <Marquee items={capabilities} duration={24} />
+      </div>
+    </section>
   );
 }
 

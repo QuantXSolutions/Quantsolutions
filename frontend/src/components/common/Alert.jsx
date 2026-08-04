@@ -1,8 +1,8 @@
 const variantStyles = {
-  success: 'bg-green-50 text-green-800 border-green-200',
-  error: 'bg-red-50 text-red-800 border-red-200',
-  warning: 'bg-gold/10 text-black border-gold/30',
-  info: 'bg-black/5 text-black border-black/10'
+  success: 'bg-green-500/10 text-green-400 border-green-500/30',
+  error: 'bg-red-500/10 text-red-400 border-red-500/30',
+  warning: 'bg-gold/10 text-gold border-gold/30',
+  info: 'bg-white/5 text-white border-white/10'
 };
 
 function Alert({ variant = 'info', children, onClose }) {

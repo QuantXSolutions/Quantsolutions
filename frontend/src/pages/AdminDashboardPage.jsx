@@ -53,7 +53,7 @@ function RequestTable({ rows, type, onUpdateStatus, updatingId }) {
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+          <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
             <th className="py-3 pr-4">Reference</th>
             <th className="py-3 pr-4">Client</th>
             <th className="py-3 pr-4">Amount</th>
@@ -69,12 +69,12 @@ function RequestTable({ rows, type, onUpdateStatus, updatingId }) {
             <tr key={row.id} className="border-b border-gray-100 align-top">
               <td className="py-3 pr-4 font-mono text-xs text-gray-600">{row.reference}</td>
               <td className="py-3 pr-4">
-                <p className="font-medium text-brand-black">
+                <p className="font-medium text-white">
                   {row.clientFirstName} {row.clientLastName}
                 </p>
                 <p className="text-xs text-gray-500">{row.clientEmail}</p>
               </td>
-              <td className="py-3 pr-4 font-medium text-brand-black">
+              <td className="py-3 pr-4 font-medium text-white">
                 {formatCurrency(row.amount)}
               </td>
               {type === 'deposit' && (
@@ -226,7 +226,7 @@ function PlanSelectionsTab() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+              <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
                 <th className="py-3 pr-4">Client</th>
                 <th className="py-3 pr-4">Plan</th>
                 <th className="py-3 pr-4">Invested</th>
@@ -239,12 +239,12 @@ function PlanSelectionsTab() {
               {selections.map((s) => (
                 <tr key={s.id} className="border-b border-gray-100 align-top">
                   <td className="py-3 pr-4">
-                    <p className="font-medium text-brand-black">
+                    <p className="font-medium text-white">
                       {s.clientFirstName} {s.clientLastName}
                     </p>
                     <p className="text-xs text-gray-500">{s.clientEmail}</p>
                   </td>
-                  <td className="py-3 pr-4 font-medium text-brand-black">{s.planName}</td>
+                  <td className="py-3 pr-4 font-medium text-white">{s.planName}</td>
                   <td className="py-3 pr-4">{formatCurrency(s.investedAmount)}</td>
                   <td className="py-3 pr-4">
                     {editingId === s.id ? (
@@ -439,14 +439,14 @@ function PlanPerformanceTab() {
         never runs automatically.
       </p>
 
-      <h3 className="mb-3 text-sm font-semibold text-brand-black">History</h3>
+      <h3 className="mb-3 text-sm font-semibold text-white">History</h3>
       {entries.length === 0 ? (
         <p className="py-6 text-center text-sm text-gray-500">No performance entries yet.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+              <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
                 <th className="py-3 pr-4">Plan</th>
                 <th className="py-3 pr-4">Period</th>
                 <th className="py-3 pr-4">Return</th>
@@ -457,7 +457,7 @@ function PlanPerformanceTab() {
             <tbody>
               {entries.map((e) => (
                 <tr key={e.id} className="border-b border-gray-100">
-                  <td className="py-3 pr-4 font-medium text-brand-black">{e.planName}</td>
+                  <td className="py-3 pr-4 font-medium text-white">{e.planName}</td>
                   <td className="py-3 pr-4">{e.periodLabel}</td>
                   <td
                     className={`py-3 pr-4 font-semibold ${
@@ -570,7 +570,7 @@ function AdminDashboardPage() {
   return (
     <div className="container-page section">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-brand-black">Admin Dashboard</h1>
+        <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
         <p className="mt-1 text-sm text-gray-500">
           Review client requests, manage plan selections, and report plan performance.
         </p>
@@ -591,7 +591,7 @@ function AdminDashboardPage() {
       )}
 
       <Card>
-        <div className="mb-6 flex flex-wrap gap-3 border-b border-gray-200 pb-4">
+        <div className="mb-6 flex flex-wrap gap-3 border-b border-white/10 pb-4">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -604,7 +604,7 @@ function AdminDashboardPage() {
             >
               {tab.label}
               {!!tab.badge && (
-                <span className="ml-2 rounded-full bg-brand-yellow px-2 py-0.5 text-xs font-bold text-brand-black">
+                <span className="ml-2 rounded-full bg-brand-yellow px-2 py-0.5 text-xs font-bold text-white">
                   {tab.badge}
                 </span>
               )}

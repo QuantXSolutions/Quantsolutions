@@ -6,7 +6,7 @@ import FinalCTA from '../components/home/FinalCTA.jsx';
 
 function HomePage() {
   return (
-    <div className="flex flex-col bg-app-bg font-sans text-black antialiased">
+    <div className="flex flex-col bg-app-bg font-sans text-white antialiased">
       <Hero />
       <InfoSection />
       <SecurityMarquee />

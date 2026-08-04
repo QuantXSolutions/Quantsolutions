@@ -1,4 +1,4 @@
-function Marquee({ items, duration = 26, textClassName = 'text-black/50', className = '' }) {
+function Marquee({ items, duration = 26, textClassName = 'text-white/40', className = '' }) {
   return (
     <div className={`w-full overflow-hidden ${className}`}>
       <div

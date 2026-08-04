@@ -33,18 +33,18 @@ function ContactPage() {
   };
 
   return (
-    <div className="bg-app-bg font-sans text-black antialiased">
+    <div className="bg-app-bg font-sans text-white antialiased">
       <PageHero eyebrow="Contact Us" heading="Speak with our team." />
 
-      <section className="bg-white px-6 py-20 sm:py-24">
+      <section className="bg-white/[0.03] px-6 py-20 sm:py-24">
         <div className="mx-auto grid max-w-[88rem] grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
-            <h2 className="text-2xl font-medium text-black">Get in Touch</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-black/65">
+            <h2 className="text-2xl font-medium text-white">Get in Touch</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/60">
               Fill out the form and a member of our team will respond within one business day.
             </p>
 
-            <div className="mt-10 space-y-6 text-[14px] text-black/70">
+            <div className="mt-10 space-y-6 text-[14px] text-white/65">
               <div>
                 <p className="font-mono text-[12px] uppercase tracking-[0.15em] text-gold">
                   Office Address
@@ -67,7 +67,7 @@ function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-black/10 p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/10 p-6 sm:p-8">
             {submitted && (
               <div className="mb-5">
                 <Alert variant="success" onClose={() => setSubmitted(false)}>

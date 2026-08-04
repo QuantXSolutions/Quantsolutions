@@ -9,14 +9,14 @@ function UseCasesSection() {
     <section className="bg-app-bg px-6 py-24">
       <div className="mx-auto grid max-w-[88rem] grid-cols-1 items-start gap-8 md:grid-cols-2">
         <div className="md:pr-12 md:pt-2">
-          <p className="mb-2 text-sm text-black/60">QuantX in Practice</p>
+          <p className="mb-2 text-sm text-white/60">QuantX in Practice</p>
           <h2
-            className="mb-6 text-5xl font-medium leading-none text-black md:text-6xl"
+            className="mb-6 text-5xl font-medium leading-none text-white md:text-6xl"
             style={{ letterSpacing: '-0.04em' }}
           >
             Use Modes
           </h2>
-          <p className="max-w-sm text-base leading-relaxed text-black/60">
+          <p className="max-w-sm text-base leading-relaxed text-white/60">
             QuantX supports a range of modes for individuals, advisors, and institutions seeking
             disciplined, technology-driven digital asset portfolio management.
           </p>

@@ -7,7 +7,7 @@ html {
 }
 
 body {
-  @apply bg-app-bg text-black font-sans antialiased;
+  @apply bg-app-bg text-white font-sans antialiased;
 }
 
 ::selection {
@@ -23,15 +23,15 @@ body {
 }
 
 .btn-primary {
-  @apply bg-black text-white hover:bg-gray-800;
+  @apply bg-gold text-black hover:brightness-110;
 }
 
 .btn-secondary {
-  @apply bg-white text-black border border-black/15 hover:bg-gray-50;
+  @apply bg-white/10 text-white border border-white/10 hover:bg-white/15;
 }
 
 .btn-outline {
-  @apply border border-black/20 text-black hover:bg-black hover:text-white;
+  @apply border border-white/20 text-white hover:bg-white hover:text-black;
 }
 
 .section {
@@ -39,11 +39,11 @@ body {
 }
 
 .input-field {
-  @apply w-full rounded-lg border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black placeholder-gray-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+  @apply w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-white/30 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
 }
 
 .label-field {
-  @apply mb-1.5 block text-sm font-medium text-black;
+  @apply mb-1.5 block text-sm font-medium text-white;
 }
 
 /* Ambient background blobs — slow, subtle drifting motion behind content */

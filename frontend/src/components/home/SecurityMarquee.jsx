@@ -14,7 +14,7 @@ function SecurityMarquee() {
   return (
     <section className="bg-app-bg px-6 py-16">
       <div className="mx-auto grid max-w-[88rem] grid-cols-1 items-center gap-8 md:grid-cols-4">
-        <p className="whitespace-pre-line text-base leading-relaxed text-black/70 md:col-span-1">
+        <p className="whitespace-pre-line text-base leading-relaxed text-white/65 md:col-span-1">
           {'Built on secure,\ncompliant infrastructure.'}
         </p>
         <div className="md:col-span-3">

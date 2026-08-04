@@ -28,7 +28,7 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 function AboutPage() {
   return (
-    <div className="bg-app-bg font-sans text-black antialiased">
+    <div className="bg-app-bg font-sans text-white antialiased">
       <PageHero eyebrow="About QuantX" heading="Democratizing Access to Digital Wealth">
         <p>
           QuantX is a technology platform built to democratize access to professional,
@@ -47,11 +47,11 @@ function AboutPage() {
         </p>
       </PageHero>
 
-      <section className="border-b border-black/[0.08] bg-white px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-white/[0.03] px-6 py-20 sm:py-24">
         <div className="mx-auto grid max-w-[88rem] grid-cols-1 gap-12 md:grid-cols-2">
           <Reveal>
-            <h2 className="text-2xl font-medium text-black sm:text-3xl">Our Mission</h2>
-            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-black/70">
+            <h2 className="text-2xl font-medium text-white sm:text-3xl">Our Mission</h2>
+            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-white/65">
               <p>
                 Our mission is to simplify and democratize access to the world of digital assets,
                 making them more accessible and manageable for everyone, regardless of their
@@ -69,8 +69,8 @@ function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="text-2xl font-medium text-black sm:text-3xl">Our Vision</h2>
-            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-black/70">
+            <h2 className="text-2xl font-medium text-white sm:text-3xl">Our Vision</h2>
+            <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-white/65">
               <p>
                 Our vision is to become a leading AI-driven platform for digital wealth
                 management, recognized for our commitment to transparency, security, and user
@@ -85,11 +85,11 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-black/[0.08] bg-app-bg px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-app-bg px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-[88rem]">
           <Reveal>
-            <h2 className="text-2xl font-medium text-black sm:text-3xl">Why QuantX</h2>
-            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-black/70">
+            <h2 className="text-2xl font-medium text-white sm:text-3xl">Why QuantX</h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/65">
               QuantX differentiates itself through a compliance-first, AI-powered approach to
               digital asset investing.
             </p>
@@ -103,16 +103,16 @@ function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.45, delay: i * 0.05 }}
-                className="flex items-center gap-3 border-t border-black/[0.08] py-4"
+                className="flex items-center gap-3 border-t border-white/10 py-4"
               >
                 <span className="font-mono text-[12px] text-gold">{String(i + 1).padStart(2, '0')}</span>
-                <span className="text-[15px] text-black">{item}</span>
+                <span className="text-[15px] text-white">{item}</span>
               </motion.div>
             ))}
           </div>
 
           <Reveal delay={0.15} className="mt-8">
-            <p className="max-w-2xl text-[15px] font-medium text-black">
+            <p className="max-w-2xl text-[15px] font-medium text-white">
               The result is a platform designed to make sophisticated digital asset portfolio
               management simpler and more intuitive.
             </p>

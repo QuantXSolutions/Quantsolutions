@@ -91,7 +91,7 @@ function Reveal({ children, delay = 0, className = '' }) {
 
 function OurApproachPage() {
   return (
-    <div className="bg-app-bg font-sans text-black antialiased">
+    <div className="bg-app-bg font-sans text-white antialiased">
       <PageHero eyebrow="Our Approach" heading="Intelligent Technology. Disciplined Risk Management.">
         <p>
           QuantX combines artificial intelligence, machine learning, market intelligence, and
@@ -104,10 +104,10 @@ function OurApproachPage() {
         </p>
       </PageHero>
 
-      <section className="border-b border-black/[0.08] bg-white px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-white/[0.03] px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-[88rem]">
           <Reveal>
-            <h2 className="mb-12 text-2xl font-medium text-black sm:text-3xl">
+            <h2 className="mb-12 text-2xl font-medium text-white sm:text-3xl">
               The Six-Step Process
             </h2>
           </Reveal>
@@ -115,10 +115,10 @@ function OurApproachPage() {
         </div>
       </section>
 
-      <section className="border-b border-black/[0.08] bg-app-bg px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-app-bg px-6 py-20 sm:py-24">
         <div className="mx-auto max-w-[88rem]">
           <Reveal>
-            <h2 className="text-2xl font-medium text-black sm:text-3xl">Our Technology</h2>
+            <h2 className="text-2xl font-medium text-white sm:text-3xl">Our Technology</h2>
           </Reveal>
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {techModules.map((mod, i) => (
@@ -128,11 +128,11 @@ function OurApproachPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="rounded-2xl border border-black/10 bg-white p-6"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
               >
                 <div className="h-1.5 w-8 rounded-full bg-gold" />
-                <h3 className="mt-4 text-base font-medium text-black">{mod.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-black/65">
+                <h3 className="mt-4 text-base font-medium text-white">{mod.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/60">
                   {mod.description}
                 </p>
               </motion.div>
@@ -141,18 +141,18 @@ function OurApproachPage() {
         </div>
       </section>
 
-      <section className="border-b border-black/[0.08] bg-white px-6 py-20 sm:py-24">
+      <section className="border-b border-white/10 bg-white/[0.03] px-6 py-20 sm:py-24">
         <div className="mx-auto grid max-w-[88rem] grid-cols-1 gap-12 lg:grid-cols-2">
           <Reveal>
-            <h2 className="text-2xl font-medium text-black sm:text-3xl">
+            <h2 className="text-2xl font-medium text-white sm:text-3xl">
               Designed With Risk in Mind
             </h2>
-            <p className="mt-5 text-[15px] leading-relaxed text-black/70">
+            <p className="mt-5 text-[15px] leading-relaxed text-white/65">
               Digital assets can experience significant volatility. QuantX does not guarantee
               investment returns or eliminate the risk of loss. Our approach is designed to help
               manage risk through the following:
             </p>
-            <p className="mt-5 font-medium text-black">
+            <p className="mt-5 font-medium text-white">
               A disciplined approach to navigating digital assets.
             </p>
           </Reveal>
@@ -162,14 +162,14 @@ function OurApproachPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="divide-y divide-black/[0.08] border-y border-black/[0.08]"
+            className="divide-y divide-black/[0.08] border-y border-white/10"
           >
             {riskPoints.map((point) => (
               <li key={point} className="flex items-center gap-3 py-3.5">
                 <span className="flex h-4 w-4 shrink-0 items-center justify-center border border-gold">
                   <span className="h-1.5 w-1.5 bg-gold" />
                 </span>
-                <span className="text-[14px] text-black/80">{point}</span>
+                <span className="text-[14px] text-white/75">{point}</span>
               </li>
             ))}
           </motion.ul>

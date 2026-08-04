@@ -33,8 +33,8 @@ function Navbar() {
     <header className="fixed left-0 top-0 z-50 w-full bg-app-bg px-6 py-5">
       <nav className="mx-auto flex max-w-[88rem] items-center justify-between">
         <Link to="/" className="flex items-center gap-2" onClick={() => setIsOpen(false)}>
-          <LogoIcon className="h-7 w-7 text-black" />
-          <span className="text-2xl font-medium tracking-tight text-black">
+          <LogoIcon className="h-7 w-7 text-white" />
+          <span className="text-2xl font-medium tracking-tight text-white">
             Quant<span className="text-gold">X</span>
           </span>
         </Link>
@@ -45,8 +45,8 @@ function Navbar() {
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `text-base font-medium text-gray-700 transition-colors duration-200 hover:text-black ${
-                  isActive ? 'text-black' : ''
+                `text-base font-medium text-white/60 transition-colors duration-200 hover:text-white ${
+                  isActive ? 'text-white' : ''
                 }`
               }
             >
@@ -59,7 +59,7 @@ function Navbar() {
           <div className="hidden md:inline-flex">
             <Link
               to={primaryAction.to}
-              className="rounded-full bg-black px-7 py-2.5 text-base font-medium text-white transition-colors duration-200 hover:bg-gray-800"
+              className="rounded-full bg-gold px-7 py-2.5 text-base font-medium text-black transition-colors duration-200 hover:brightness-110"
             >
               {primaryAction.label}
             </Link>
@@ -70,7 +70,7 @@ function Navbar() {
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
-            {isOpen ? <X className="h-5 w-5 text-black" /> : <Menu className="h-5 w-5 text-black" />}
+            {isOpen ? <X className="h-5 w-5 text-white" /> : <Menu className="h-5 w-5 text-white" />}
           </button>
         </div>
       </nav>
@@ -91,7 +91,7 @@ function Navbar() {
                   to={link.to}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `border-b border-black/[0.06] py-3 text-base text-black ${isActive ? 'font-medium' : ''}`
+                    `border-b border-white/10 py-3 text-base text-white ${isActive ? 'font-medium' : ''}`
                   }
                 >
                   {link.label}
@@ -107,7 +107,7 @@ function Navbar() {
                     <Link
                       to="/login"
                       onClick={() => setIsOpen(false)}
-                      className="w-full rounded-full border border-black/15 px-4 py-2.5 text-center text-sm text-black"
+                      className="w-full rounded-full border border-white/15 px-4 py-2.5 text-center text-sm text-white"
                     >
                       Log in
                     </Link>

@@ -11,18 +11,13 @@ export default {
           yellow: '#F2B705',
           yellowDark: '#CC9900',
           white: '#FFFFFF',
-          offwhite: '#FAFAF8',
-          green: '#9fff00'
+          offwhite: '#FAFAF8'
         },
-        'bg-base': '#EDEEF5',
-        'app-bg': '#F5F5F5',
-        // QuantX institutional-fintech palette
-        ink: '#12141B',
-        paper: '#F6F6F4',
-        'paper-raised': '#FFFFFF',
+        // QuantX dark + gold system
+        'app-bg': '#0A0A0B',
+        'app-surface': '#151517',
         gold: '#F2B705',
-        navy: '#16233F',
-        slate: '#6B7280'
+        navy: '#16233F'
       },
       fontFamily: {
         sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],

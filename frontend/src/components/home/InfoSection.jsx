@@ -10,14 +10,14 @@ function InfoSection() {
         <div className="mb-16 grid grid-cols-1 items-start gap-12 md:grid-cols-2">
           <div>
             <h2
-              className="mb-8 text-4xl font-medium leading-tight text-black md:text-5xl"
+              className="mb-8 text-4xl font-medium leading-tight text-white md:text-5xl"
               style={{ letterSpacing: '-0.03em' }}
             >
               Meet QuantX.
             </h2>
             <PillButton to="/about">Discover it</PillButton>
           </div>
-          <p className="text-2xl leading-relaxed text-black/70 md:text-3xl">
+          <p className="text-2xl leading-relaxed text-white/65 md:text-3xl">
             QuantX is an AI-powered portfolio platform that helps your digital assets grow with
             discipline, while staying aligned to your risk parameters.
           </p>
@@ -25,16 +25,17 @@ function InfoSection() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div
-            className="col-span-1 flex min-h-80 flex-col justify-between rounded-2xl p-7 sm:col-span-2"
+            className="relative col-span-1 flex min-h-80 flex-col justify-between overflow-hidden rounded-2xl p-7 sm:col-span-2"
             style={{ backgroundImage: `url(${IMAGE_URL})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
           >
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/40" />
             <h3
-              className="text-2xl font-medium leading-snug text-black"
+              className="relative z-10 text-2xl font-medium leading-snug text-white"
               style={{ letterSpacing: '-0.02em' }}
             >
               Portfolios that adapt
             </h3>
-            <p className="max-w-xs text-base text-black/70">
+            <p className="relative z-10 max-w-xs text-base text-white/80">
               Gain steady, disciplined growth as your portfolio is routed through AI-guided,
               rules-based strategies.
             </p>

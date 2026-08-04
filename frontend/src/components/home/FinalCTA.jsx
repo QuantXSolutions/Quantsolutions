@@ -2,7 +2,7 @@ import PillButton from '../ui/PillButton.jsx';
 
 function FinalCTA() {
   return (
-    <section className="bg-black px-6 py-24 text-white md:py-32">
+    <section className="border-t border-white/10 bg-black px-6 py-24 text-white md:py-32">
       <div className="mx-auto max-w-2xl text-center">
         <h2
           className="text-4xl font-medium leading-tight md:text-5xl"

@@ -30,9 +30,9 @@ function StatusBadge({ status }) {
 
 function SummaryCard({ label, value, accent }) {
   return (
-    <div className="rounded-2xl border border-black/10 bg-white p-6">
+    <div className="rounded-2xl border border-white/10 bg-app-surface p-6">
       <p className="text-sm font-medium text-gray-500">{label}</p>
-      <p className={`mt-2 text-2xl font-bold ${accent || 'text-brand-black'}`}>{value}</p>
+      <p className={`mt-2 text-2xl font-bold ${accent || 'text-white'}`}>{value}</p>
     </div>
   );
 }
@@ -95,7 +95,7 @@ function DashboardPage() {
     <div className="container-page section">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-brand-black">
+          <h1 className="text-2xl font-bold text-white">
             Welcome{user?.firstName ? `, ${user.firstName}` : ''}
           </h1>
           <p className="mt-1 text-sm text-gray-500">
@@ -177,7 +177,7 @@ function DashboardPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+                      <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
                         <th className="py-3 pr-4">Reference</th>
                         <th className="py-3 pr-4">Type</th>
                         <th className="py-3 pr-4">Amount</th>
@@ -192,7 +192,7 @@ function DashboardPage() {
                             {tx.reference}
                           </td>
                           <td className="py-3 pr-4 capitalize">{tx.type}</td>
-                          <td className="py-3 pr-4 font-medium text-brand-black">
+                          <td className="py-3 pr-4 font-medium text-white">
                             {formatCurrency(tx.amount)}
                           </td>
                           <td className="py-3 pr-4">

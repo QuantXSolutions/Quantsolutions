@@ -62,8 +62,8 @@ function RegisterPage() {
   return (
     <div className="section">
       <div className="container-page flex justify-center">
-        <div className="w-full max-w-xl rounded-2xl border border-black/10 bg-white p-8">
-          <h1 className="text-2xl font-medium text-black">Open an Account</h1>
+        <div className="w-full max-w-xl rounded-2xl border border-white/10 bg-app-surface p-8">
+          <h1 className="text-2xl font-medium text-white">Open an Account</h1>
           <p className="mt-1 text-sm text-gray-500">
             Create your QuantX account to get started.
           </p>
@@ -146,7 +146,7 @@ function RegisterPage() {
 
           <p className="mt-6 text-center text-sm text-gray-500">
             Already have an account?{' '}
-            <Link to="/login" className="font-medium text-black hover:text-gold">
+            <Link to="/login" className="font-medium text-white hover:text-gold">
               Log in
             </Link>
           </p>

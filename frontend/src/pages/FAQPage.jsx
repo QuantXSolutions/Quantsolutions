@@ -70,9 +70,9 @@ const faqs = [
 
 function FAQPage() {
   return (
-    <div className="bg-app-bg font-sans text-black antialiased">
+    <div className="bg-app-bg font-sans text-white antialiased">
       <PageHero eyebrow="Support" heading="Frequently Asked Questions" />
-      <section className="bg-white px-6 py-16 sm:py-20">
+      <section className="bg-white/[0.03] px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl">
           <Accordion items={faqs} />
         </div>
