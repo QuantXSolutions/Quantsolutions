@@ -64,29 +64,29 @@ function PlanCard({ plan, onChoose }) {
   };
 
   return (
-    <div className="flex flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-card">
-      <h3 className="text-lg font-bold text-brand-black">{plan.name}</h3>
-      <p className="mt-1 text-xs font-medium uppercase tracking-wider text-gray-400">
+    <div className="flex flex-col rounded-xl border border-white/10 bg-app-surface p-6">
+      <h3 className="text-lg font-bold text-white">{plan.name}</h3>
+      <p className="mt-1 text-xs font-medium uppercase tracking-wider text-white/40">
         {plan.category}
       </p>
-      <p className="mt-3 flex-1 text-sm text-gray-600">{plan.description}</p>
+      <p className="mt-3 flex-1 text-sm text-white/60">{plan.description}</p>
 
-      <div className="mt-5 space-y-2 border-t border-gray-100 pt-4">
+      <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-500">Minimum investment</span>
-          <span className="font-semibold text-brand-black">
+          <span className="text-white/50">Minimum investment</span>
+          <span className="font-semibold text-white">
             {plan.minimumAmount ? formatCurrency(plan.minimumAmount) : "Let's discuss"}
           </span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-gray-500">Performance fee</span>
-          <span className="font-semibold text-brand-black">
+          <span className="text-white/50">Performance fee</span>
+          <span className="font-semibold text-white">
             {Number(plan.performanceFeePercent).toFixed(2)}%
           </span>
         </div>
       </div>
 
-      <p className="mt-4 text-xs text-gray-400">
+      <p className="mt-4 text-xs text-white/35">
         Performance fee applies only to profits generated, not to your total invested capital.
       </p>
 
@@ -175,8 +175,8 @@ function InvestmentPlansPage() {
   return (
     <DashboardLayout>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-brand-black">Investment Plans</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-white">Investment Plans</h1>
+        <p className="mt-1 text-sm text-white/50">
           Choose the tier that fits your capital and goals. Selections are reviewed by our
           team before your capital is allocated.
         </p>
@@ -209,14 +209,14 @@ function InvestmentPlansPage() {
           <div className="mt-10">
             <Card title="My Selections">
               {selections.length === 0 ? (
-                <p className="py-6 text-center text-sm text-gray-500">
+                <p className="py-6 text-center text-sm text-white/50">
                   You haven't selected a plan yet. Choose one above to get started.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+                      <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-white/50">
                         <th className="py-3 pr-4">Plan</th>
                         <th className="py-3 pr-4">Invested</th>
                         <th className="py-3 pr-4">Current Value</th>
@@ -225,8 +225,8 @@ function InvestmentPlansPage() {
                     </thead>
                     <tbody>
                       {selections.map((s) => (
-                        <tr key={s.id} className="border-b border-gray-100">
-                          <td className="py-3 pr-4 font-medium text-brand-black">{s.planName}</td>
+                        <tr key={s.id} className="border-b border-white/10">
+                          <td className="py-3 pr-4 font-medium text-white">{s.planName}</td>
                           <td className="py-3 pr-4">{formatCurrency(s.investedAmount)}</td>
                           <td className="py-3 pr-4">
                             {s.status === 'active' ? formatCurrency(s.currentValue) : '—'}

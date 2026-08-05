@@ -61,8 +61,8 @@ function DepositRequestPage() {
   return (
     <DashboardLayout>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-brand-black">Deposit Request</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-white">Deposit Request</h1>
+        <p className="mt-1 text-sm text-white/50">
           Submit a request to add funds to your managed account. Our
           operations team will confirm once funds are received.
         </p>
@@ -143,7 +143,7 @@ function DepositRequestPage() {
         </Card>
 
         <Card title="What Happens Next">
-          <ol className="space-y-4 text-sm text-gray-600">
+          <ol className="space-y-4 text-sm text-white/60">
             <li className="flex gap-3">
               <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-yellow text-xs font-bold text-brand-black">1</span>
               Your deposit request is submitted to our operations team for review.

@@ -7,11 +7,11 @@ const glance = [
 const thesis = [
   {
     title: 'One platform, two asset classes',
-    description: 'Most competitors focus on either crypto or traditional assets. QuantSolutions manages both under a single AI-driven engine.'
+    description: 'Most competitors focus on either crypto or traditional assets. QuantX manages both under a single AI-driven engine.'
   },
   {
     title: 'A scalable data advantage',
-    description: 'Our models improve as we add users, assets, and market conditions — strengthening allocation and risk decisions over time.'
+    description: 'Our models improve as we add users, assets, and market conditions, strengthening allocation and risk decisions over time.'
   },
   {
     title: 'Compliance-minded from day one',
@@ -39,14 +39,14 @@ function InvestorRelationsPage() {
 
       <section className="section">
         <div className="container-page">
-          <h2 className="text-2xl font-bold text-brand-black">QuantSolutions at a Glance</h2>
+          <h2 className="text-2xl font-bold text-white">QuantX at a Glance</h2>
           <dl className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {glance.map((item) => (
-              <div key={item.label} className="rounded-xl border border-gray-200 bg-white p-6 shadow-card">
+              <div key={item.label} className="rounded-xl border border-white/10 bg-app-surface p-6">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-brand-yellow">
                   {item.label}
                 </dt>
-                <dd className="mt-2 text-sm text-gray-600">{item.value}</dd>
+                <dd className="mt-2 text-sm text-white/60">{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -74,7 +74,7 @@ function InvestorRelationsPage() {
 
       <section className="section">
         <div className="container-page">
-          <p className="max-w-2xl text-sm leading-relaxed text-gray-500">
+          <p className="max-w-2xl text-sm leading-relaxed text-white/45">
             This page may contain forward-looking statements subject to risks
             and uncertainties. Nothing here constitutes an offer to sell or a
             solicitation of an offer to buy any securities. Any investment

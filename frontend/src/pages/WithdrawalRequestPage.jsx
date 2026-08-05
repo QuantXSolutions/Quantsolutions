@@ -65,8 +65,8 @@ function WithdrawalRequestPage() {
   return (
     <DashboardLayout>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-brand-black">Withdrawal Request</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-white">Withdrawal Request</h1>
+        <p className="mt-1 text-sm text-white/50">
           Submit a request to withdraw funds from your account. Requests are
           reviewed by our operations team before processing.
         </p>
@@ -153,7 +153,7 @@ function WithdrawalRequestPage() {
         </Card>
 
         <Card title="Processing Timeline">
-          <ol className="space-y-4 text-sm text-gray-600">
+          <ol className="space-y-4 text-sm text-white/60">
             <li className="flex gap-3">
               <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand-black text-xs font-bold text-brand-white">1</span>
               Your request is reviewed by our operations and compliance team.

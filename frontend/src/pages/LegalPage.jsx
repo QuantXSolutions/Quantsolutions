@@ -1,7 +1,7 @@
 const policies = [
   {
     title: 'Terms & Conditions',
-    description: 'The agreement governing your use of the QuantSolutions platform and services.'
+    description: 'The agreement governing your use of the QuantX platform and services.'
   },
   {
     title: 'Privacy Policy',
@@ -37,7 +37,7 @@ function LegalPage() {
             Built to operate transparently and within the law.
           </h1>
           <p className="mt-6 max-w-xl text-gray-300">
-            QuantSolutions is an AI-powered platform for crypto and
+            QuantX is an AI-powered platform for crypto and
             traditional asset management. Below is where our governing
             policies and disclosures will live as we finalize them with legal
             counsel.
@@ -50,15 +50,15 @@ function LegalPage() {
           {policies.map((policy) => (
             <div
               key={policy.title}
-              className="rounded-xl border border-gray-200 bg-white p-6 shadow-card"
+              className="rounded-xl border border-white/10 bg-app-surface p-6"
             >
-              <h3 className="text-base font-semibold text-brand-black">
+              <h3 className="text-base font-semibold text-white">
                 {policy.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-500">
+              <p className="mt-2 text-sm leading-relaxed text-white/50">
                 {policy.description}
               </p>
-              <p className="mt-3 text-xs font-medium uppercase tracking-wide text-gray-400">
+              <p className="mt-3 text-xs font-medium uppercase tracking-wide text-white/35">
                 Coming soon
               </p>
             </div>
@@ -72,7 +72,7 @@ function LegalPage() {
             The information on this website is for informational purposes
             only and does not constitute financial, investment, or trading
             advice. Investing involves risk, including possible loss of
-            principal. QuantSolutions is not a bank. Availability of services
+            principal. QuantX is not a bank. Availability of services
             may vary by jurisdiction.
           </p>
         </div>

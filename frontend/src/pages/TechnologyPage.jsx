@@ -31,7 +31,7 @@ function TechnologyPage() {
             The AI engine behind your portfolio.
           </h1>
           <p className="mt-6 max-w-xl text-gray-300">
-            QuantSolutions combines machine learning, secure infrastructure,
+            QuantX combines machine learning, secure infrastructure,
             and institutional-grade partnerships to manage portfolios that
             are simple for you and rigorous behind the scenes.
           </p>
@@ -40,12 +40,12 @@ function TechnologyPage() {
 
       <section className="section">
         <div className="container-page">
-          <h2 className="text-2xl font-bold text-brand-black">Engineering Principles</h2>
+          <h2 className="text-2xl font-bold text-white">Engineering Principles</h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((p) => (
-              <div key={p.title} className="rounded-xl border border-gray-200 bg-white p-6 shadow-card">
-                <h3 className="text-base font-semibold text-brand-black">{p.title}</h3>
-                <p className="mt-2 text-sm text-gray-500">{p.description}</p>
+              <div key={p.title} className="rounded-xl border border-white/10 bg-app-surface p-6">
+                <h3 className="text-base font-semibold text-white">{p.title}</h3>
+                <p className="mt-2 text-sm text-white/50">{p.description}</p>
               </div>
             ))}
           </div>
@@ -68,10 +68,10 @@ function TechnologyPage() {
 
       <section className="section">
         <div className="container-page">
-          <h2 className="text-2xl font-bold text-brand-black">What We Don't Do</h2>
+          <h2 className="text-2xl font-bold text-white">What We Don't Do</h2>
           <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {donts.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-gray-600">
+              <li key={item} className="flex items-start gap-3 text-sm text-white/60">
                 <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand-yellow" />
                 {item}
               </li>
