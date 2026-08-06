@@ -4,6 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
+        'app-bg': '#0A0A0A',
+        gold: '#F2B705',
         brand: {
           black: '#0A0A0A',
           dark: '#161616',
@@ -17,7 +19,6 @@ export default {
           negative: '#C4453A'
         },
         'bg-base': '#EDEEF5',
-        'app-bg': '#EDEEF5',
         allocation: {
           realEstate: '#F2B705',
           crypto: '#232323',
