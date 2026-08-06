@@ -17,6 +17,7 @@ export default {
           negative: '#C4453A'
         },
         'bg-base': '#EDEEF5',
+        'app-bg': '#EDEEF5',
         allocation: {
           realEstate: '#F2B705',
           crypto: '#232323',
