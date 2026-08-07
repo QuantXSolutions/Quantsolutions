@@ -4,6 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
+        'app-bg': '#0A0A0A',
+        gold: '#F2B705',
         brand: {
           black: '#0A0A0A',
           dark: '#161616',
