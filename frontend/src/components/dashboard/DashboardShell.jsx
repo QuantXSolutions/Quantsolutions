@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, TrendingUp, ArrowDownToLine, ArrowUpFromLine, Settings } from 'lucide-react';
+import { LayoutDashboard, TrendingUp, ArrowDownToLine, ArrowUpFromLine, Settings, ShieldCheck } from 'lucide-react';
 
 // Exactly these 5 items, in this order. Deposits and Withdrawals are
 // independent — Withdrawals is never nested under Deposits. Desktop uses
@@ -18,7 +18,7 @@ function initialsFor(user) {
   return (first + last).toUpperCase() || 'Q';
 }
 
-function DesktopSidebar() {
+function DesktopSidebar({ user }) {
   return (
     <aside className="fixed left-0 top-0 hidden h-screen w-60 flex-col bg-brand-black md:flex">
       <div className="px-6 py-6">
@@ -43,6 +43,17 @@ function DesktopSidebar() {
           </NavLink>
         ))}
       </nav>
+      {user?.role === 'admin' && (
+        <div className="border-t border-white/10 px-3 py-4">
+          <NavLink
+            to="/admin"
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-white/55 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <ShieldCheck className="h-[18px] w-[18px]" />
+            Admin
+          </NavLink>
+        </div>
+      )}
     </aside>
   );
 }
@@ -53,9 +64,19 @@ function MobileTopBar({ user }) {
       <span className="font-display text-base font-medium text-white">
         Quant<span className="text-brand-yellow">X</span>
       </span>
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-charcoal text-xs font-semibold text-brand-yellow">
-        {initialsFor(user)}
-      </div>
+      {user?.role === 'admin' ? (
+        <NavLink
+          to="/admin"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-charcoal text-brand-yellow"
+          aria-label="Admin"
+        >
+          <ShieldCheck className="h-4 w-4" />
+        </NavLink>
+      ) : (
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-charcoal text-xs font-semibold text-brand-yellow">
+          {initialsFor(user)}
+        </div>
+      )}
     </div>
   );
 }
@@ -91,7 +112,7 @@ function MobileBottomNav() {
 function DashboardShell({ user, children }) {
   return (
     <div className="min-h-screen bg-bg-base">
-      <DesktopSidebar />
+      <DesktopSidebar user={user} />
       <MobileTopBar user={user} />
       <div className="md:ml-60">
         <div className="pb-20 md:pb-0">{children}</div>

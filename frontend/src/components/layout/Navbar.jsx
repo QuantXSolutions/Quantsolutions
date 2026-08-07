@@ -26,7 +26,9 @@ function Navbar() {
   };
 
   const primaryAction = isAuthenticated
-    ? { to: '/dashboard', label: user?.firstName || 'Dashboard' }
+    ? user?.role === 'admin'
+      ? { to: '/admin', label: 'Admin' }
+      : { to: '/dashboard', label: user?.firstName || 'Dashboard' }
     : { to: '/register', label: 'Get Started' };
 
   return (
