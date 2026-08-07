@@ -1,80 +1,91 @@
-import Sidebar from '../components/dashboard/Sidebar';
-import BottomNav from '../components/dashboard/BottomNav';
-import ProfileCard from '../components/dashboard/ProfileCard';
-import SummaryLine from '../components/dashboard/SummaryLine';
-import PerformanceChart from '../components/dashboard/PerformanceChart';
-import RecentActivity from '../components/dashboard/RecentActivity';
-import AIBriefing from '../components/dashboard/AIBriefing';
-import ActivePlans from '../components/dashboard/ActivePlans';
-import AssetAllocation from '../components/dashboard/AssetAllocation';
-import useDashboardData from './useDashboardData';
+import { useEffect, useState } from 'react';
+import { useAuth } from '../hooks/useAuth.js';
+import { getPortfolioSummaryRequest, getPortfolioOverviewRequest } from '../api/portfolioApi.js';
+import { getMySelectionsRequest } from '../api/userInvestmentApi.js';
+import DashboardShell from '../components/dashboard/DashboardShell.jsx';
+import SummaryLine from '../components/dashboard/SummaryLine.jsx';
+import PerformanceChart from '../components/dashboard/PerformanceChart.jsx';
+import RecentActivity from '../components/dashboard/RecentActivity.jsx';
+import ActivePlans from '../components/dashboard/ActivePlans.jsx';
+import AIBriefing from '../components/dashboard/AIBriefing.jsx';
+import AllocationDonut from '../components/dashboard/AllocationDonut.jsx';
+import ProfileRail from '../components/dashboard/ProfileRail.jsx';
+import Loader from '../components/common/Loader.jsx';
 
-export default function DashboardPage() {
-  const { data, loading, error } = useDashboardData();
+function DashboardPage() {
+  const { user } = useAuth();
+  const [summary, setSummary] = useState(null);
+  const [overview, setOverview] = useState(null);
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-500 text-sm">Loading…</div>;
-  }
+  useEffect(() => {
+    let isMounted = true;
 
-  if (error || !data) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-brand-negative text-sm">
-        Couldn't load your dashboard. Please try again.
-      </div>
-    );
-  }
+    Promise.allSettled([
+      getPortfolioSummaryRequest(),
+      getPortfolioOverviewRequest(),
+      getMySelectionsRequest()
+    ]).then(([summaryRes, overviewRes, plansRes]) => {
+      if (!isMounted) return;
+      if (summaryRes.status === 'fulfilled') setSummary(summaryRes.value.data.summary);
+      if (overviewRes.status === 'fulfilled') setOverview(overviewRes.value.data.overview);
+      if (plansRes.status === 'fulfilled') {
+        const active = (plansRes.value.data.selections || []).filter((p) => p.status === 'active');
+        setPlans(active);
+      }
+      setLoading(false);
+    });
 
-  const { summary, activity, activityTotalCount, profile } = data;
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const planTier = plans[0]?.planName || null;
 
   return (
-    <div className="min-h-screen flex bg-bg-base">
-      <Sidebar />
+    <DashboardShell user={user}>
+      <div className="px-4 py-6 sm:px-6 md:px-10 md:py-10">
+        <h1 className="font-display text-2xl font-medium text-brand-black">
+          Welcome{user?.firstName ? `, ${user.firstName}` : ''}
+        </h1>
 
-      <div className="flex-1 flex flex-col md:flex-row">
-        {/* Mobile top bar */}
-        <div className="flex md:hidden items-center justify-between bg-brand-black px-4 py-3.5">
-          <div className="font-display font-semibold text-sm text-brand-offwhite">
-            Quant<span className="text-brand-yellow">Solutions</span>
+        {loading ? (
+          <div className="mt-8">
+            <Loader label="Loading your dashboard..." />
           </div>
-          <div className="w-8 h-8 rounded-full bg-brand-charcoal flex items-center justify-center font-display font-medium text-xs text-brand-yellow">
-            {profile.name
-              .split(' ')
-              .map((p) => p[0])
-              .join('')
-              .slice(0, 2)
-              .toUpperCase()}
+        ) : (
+          <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-start">
+            {/* Main column */}
+            <div className="flex-1 space-y-6">
+              <SummaryLine
+                portfolioValue={summary?.portfolioValue || 0}
+                roiPercent={overview?.roiPercent || 0}
+              />
+              <PerformanceChart growthSeries={overview?.growthSeries} />
+              <div className="hidden md:block">
+                <RecentActivity />
+              </div>
+            </div>
+
+            {/* Right rail: profile, briefing, plans, allocation (desktop).
+                On mobile this same block re-orders to: recent activity,
+                briefing, plans, allocation, per spec. */}
+            <div className="space-y-6 md:w-80 md:shrink-0">
+              <ProfileRail user={user} planTier={planTier} />
+              <div className="md:hidden">
+                <RecentActivity />
+              </div>
+              <AIBriefing briefingText={overview?.aiBriefing} activePlans={overview?.activePlans || 0} roiPercent={overview?.roiPercent || 0} />
+              <ActivePlans plans={plans} />
+              <AllocationDonut allocation={overview?.allocation} />
+            </div>
           </div>
-        </div>
-
-        {/* Main content */}
-        <main className="flex-1 px-5 md:px-7 py-6 pb-24 md:pb-6">
-          <SummaryLine value={summary.currentValue} percentChange={summary.percentChange} />
-          <PerformanceChart weeklyValues={summary.weeklyValues} />
-
-          {/* Mobile-only order: activity, briefing, plans, allocation */}
-          <div className="md:hidden">
-            <RecentActivity items={activity} totalCount={activityTotalCount} />
-            <AIBriefing message={summary.aiBriefing} />
-            <ActivePlans plans={summary.plans} />
-            <AssetAllocation allocation={summary.allocation} />
-          </div>
-
-          {/* Desktop: only activity lives in main column */}
-          <div className="hidden md:block">
-            <RecentActivity items={activity} totalCount={activityTotalCount} />
-          </div>
-        </main>
-
-        {/* Desktop right rail */}
-        <aside className="hidden md:flex md:w-64 md:shrink-0 flex-col gap-5 px-5 py-6 border-l border-gray-300/60">
-          <ProfileCard name={profile.name} tier={profile.tier} />
-          <AIBriefing message={summary.aiBriefing} />
-          <ActivePlans plans={summary.plans} />
-          <AssetAllocation allocation={summary.allocation} />
-        </aside>
+        )}
       </div>
-
-      <BottomNav />
-    </div>
+    </DashboardShell>
   );
 }
+
+export default DashboardPage;

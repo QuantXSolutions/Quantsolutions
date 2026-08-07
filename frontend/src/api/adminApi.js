@@ -25,3 +25,8 @@ export const getAllPlanPerformanceRequest = () => axiosClient.get('/admin/plan-p
 
 export const applyPlanPerformanceRequest = (payload) =>
   axiosClient.post('/admin/plan-performance', payload);
+
+export const getAllUsersRequest = () => axiosClient.get('/admin/users');
+
+export const updateUserBriefingRequest = (userId, text) =>
+  axiosClient.put(`/admin/users/${userId}/briefing`, { text });

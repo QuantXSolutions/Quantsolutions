@@ -1,45 +1,64 @@
-import { LineChart, Line, XAxis, ResponsiveContainer, Tooltip } from 'recharts';
+import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Dot } from 'recharts';
+import { formatCurrency } from '../../utils/formatCurrency.js';
 
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+// Only the final point gets a visible dot, marking the most recently
+// recorded value. Every other point is invisible — this is a real,
+// fully-recorded series, never a forecast, so there's nothing to
+// suggest is "in progress" partway along the line.
+function EndDot(props) {
+  const { cx, cy, index, dataLength } = props;
+  if (index !== dataLength - 1) return null;
+  return <Dot cx={cx} cy={cy} r={5} fill="#F2B705" stroke="#FAFAF8" strokeWidth={2} />;
+}
 
-/**
- * weeklyValues: array of { label: 'Wk1', value: 45000 }
- * Only ever plots real, admin-entered period values. Never render a
- * projected or forecasted point here, this must stay an honest record
- * of what actually happened.
- */
-export default function PerformanceChart({ weeklyValues }) {
+function PerformanceChart({ growthSeries }) {
+  if (!growthSeries || growthSeries.length === 0) {
+    return (
+      <div className="flex h-64 items-center justify-center rounded-2xl bg-brand-offwhite text-sm text-gray-400">
+        No recorded performance yet.
+      </div>
+    );
+  }
+
+  const dataLength = growthSeries.length;
+
   return (
-    <div className="bg-brand-offwhite rounded-xl p-4 mb-5">
-      <div style={{ width: '100%', height: 140 }}>
-        <ResponsiveContainer>
-          <LineChart data={weeklyValues} margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
+    <div className="rounded-2xl bg-brand-offwhite p-6">
+      <h3 className="font-display text-base font-medium text-brand-black">Performance</h3>
+      <div className="mt-4 h-64">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={growthSeries}>
+            <CartesianGrid stroke="#00000014" strokeDasharray="4 4" vertical={false} />
             <XAxis
               dataKey="label"
+              tick={{ fill: '#6B7280', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 11, fontFamily: 'JetBrains Mono, monospace', fill: '#888780' }}
+            />
+            <YAxis
+              tick={{ fill: '#6B7280', fontSize: 11, fontFamily: 'JetBrains Mono' }}
+              axisLine={false}
+              tickLine={false}
+              width={70}
+              tickFormatter={(v) => formatCurrency(v)}
             />
             <Tooltip
-              formatter={(value) => currencyFormatter.format(value)}
               contentStyle={{
-                fontSize: 12,
-                fontFamily: 'JetBrains Mono, monospace',
+                background: '#FFFFFF',
+                border: '1px solid #0000001a',
                 borderRadius: 8,
-                border: '1px solid #D3D1C7'
+                color: '#0A0A0A',
+                fontFamily: 'JetBrains Mono'
               }}
+              formatter={(value) => [formatCurrency(value), 'Value']}
             />
             <Line
               type="monotone"
               dataKey="value"
               stroke="#F2B705"
-              strokeWidth={2.5}
-              dot={false}
-              activeDot={{ r: 4, fill: '#F2B705', stroke: '#FAFAF8', strokeWidth: 2 }}
+              strokeWidth={2}
+              dot={<EndDot dataLength={dataLength} />}
+              isAnimationActive={false}
             />
           </LineChart>
         </ResponsiveContainer>
@@ -47,3 +66,5 @@ export default function PerformanceChart({ weeklyValues }) {
     </div>
   );
 }
+
+export default PerformanceChart;

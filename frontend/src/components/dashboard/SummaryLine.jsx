@@ -1,22 +1,18 @@
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+import { formatCurrency } from '../../utils/formatCurrency.js';
 
-export default function SummaryLine({ value, percentChange }) {
-  const isPositive = percentChange >= 0;
-  const direction = isPositive ? 'up' : 'down';
-  const colorClass = isPositive ? 'text-brand-positive' : 'text-brand-negative';
-
+function SummaryLine({ portfolioValue, roiPercent }) {
+  const isPositive = roiPercent >= 0;
   return (
-    <p className="font-display text-lg md:text-xl font-medium text-brand-black leading-snug mb-5 max-w-md">
+    <p className="text-lg text-brand-black sm:text-xl">
       Your portfolio is currently at{' '}
-      <span className="font-mono font-medium">{currencyFormatter.format(value)}</span>, {direction}{' '}
-      <span className={`font-mono font-medium ${colorClass}`}>
-        {Math.abs(percentChange).toFixed(1)}%
+      <span className="font-mono font-medium">{formatCurrency(portfolioValue)}</span>,{' '}
+      {isPositive ? 'up' : 'down'}{' '}
+      <span className={`font-mono font-medium ${isPositive ? 'text-brand-positive' : 'text-brand-negative'}`}>
+        {Math.abs(roiPercent)}%
       </span>{' '}
       this period.
     </p>
   );
 }
+
+export default SummaryLine;

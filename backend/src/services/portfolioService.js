@@ -1,5 +1,6 @@
 const transactionModel = require('../models/transactionModel');
 const portfolioModel = require('../models/portfolioModel');
+const userModel = require('../models/userModel');
 
 async function getSummary(user) {
   const totals = await transactionModel.getAccountSummaryByUser(user.id);
@@ -35,6 +36,7 @@ async function getSummary(user) {
 // period return from the Plan Performance admin tool.
 async function getOverview(user) {
   const investments = await portfolioModel.getActiveInvestmentsWithPlan(user.id);
+  const aiBriefing = await userModel.getAiBriefing(user.id);
 
   if (investments.length === 0) {
     return {
@@ -43,7 +45,8 @@ async function getOverview(user) {
       roiPercent: 0,
       activePlans: 0,
       growthSeries: [],
-      allocation: []
+      allocation: [],
+      aiBriefing
     };
   }
 
@@ -60,12 +63,12 @@ async function getOverview(user) {
 
   // Build a { date, value } trajectory per investment.
   const trajectories = investments.map((inv) => {
-    const points = [{ date: new Date(inv.createdAt), value: Number(inv.investedAmount) }];
+    const points = [{ date: new Date(inv.createdAt), value: Number(inv.investedAmount), periodLabel: null }];
     let runningValue = Number(inv.investedAmount);
     const invEntries = entriesByInvestment.get(inv.investmentId) || [];
     invEntries.forEach((entry) => {
       runningValue = Number((runningValue * (1 + Number(entry.returnPercent) / 100)).toFixed(2));
-      points.push({ date: new Date(entry.createdAt), value: runningValue });
+      points.push({ date: new Date(entry.createdAt), value: runningValue, periodLabel: entry.periodLabel });
     });
     return { startDate: new Date(inv.createdAt), points };
   });
@@ -75,19 +78,22 @@ async function getOverview(user) {
   trajectories.forEach((t) => t.points.forEach((p) => allDates.add(p.date.getTime())));
   const sortedDates = Array.from(allDates).sort((a, b) => a - b);
 
-  const growthSeries = sortedDates.map((time) => {
+  const growthSeries = sortedDates.map((time, index) => {
     const date = new Date(time);
     let total = 0;
+    let label = index === 0 ? 'Start' : `Wk${index}`;
     trajectories.forEach((t) => {
       if (date < t.startDate) return;
       let valueAtDate = t.points[0].value;
       for (const p of t.points) {
-        if (p.date.getTime() <= time) valueAtDate = p.value;
-        else break;
+        if (p.date.getTime() <= time) {
+          valueAtDate = p.value;
+          if (p.periodLabel) label = p.periodLabel;
+        } else break;
       }
       total += valueAtDate;
     });
-    return { date: date.toISOString().slice(0, 10), value: Number(total.toFixed(2)) };
+    return { date: date.toISOString().slice(0, 10), label, value: Number(total.toFixed(2)) };
   });
 
   const totalInvested = Number(
@@ -102,7 +108,7 @@ async function getOverview(user) {
 
   const allocationMap = new Map();
   investments.forEach((inv) => {
-    const label = inv.planName;
+    const label = inv.planCategory || 'Other';
     allocationMap.set(label, (allocationMap.get(label) || 0) + Number(inv.currentValue));
   });
   const allocation = Array.from(allocationMap.entries()).map(([label, value]) => ({
@@ -116,7 +122,8 @@ async function getOverview(user) {
     roiPercent,
     activePlans: investments.length,
     growthSeries,
-    allocation
+    allocation,
+    aiBriefing
   };
 }
 

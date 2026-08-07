@@ -56,6 +56,28 @@ async function setActiveStatus(id, isActive) {
   return result.rows[0];
 }
 
+async function findAll() {
+  const result = await query(
+    `SELECT ${PUBLIC_COLUMNS}, ai_briefing AS "aiBriefing" FROM users ORDER BY created_at DESC`
+  );
+  return result.rows;
+}
+
+async function updateAiBriefing(id, text) {
+  const result = await query(
+    `UPDATE users SET ai_briefing = $1, ai_briefing_updated_at = NOW(), updated_at = NOW()
+     WHERE id = $2
+     RETURNING ${PUBLIC_COLUMNS}, ai_briefing AS "aiBriefing"`,
+    [text || null, id]
+  );
+  return result.rows[0];
+}
+
+async function getAiBriefing(id) {
+  const result = await query('SELECT ai_briefing AS "aiBriefing" FROM users WHERE id = $1', [id]);
+  return result.rows[0]?.aiBriefing || null;
+}
+
 module.exports = {
   create,
   findByEmail,
@@ -63,5 +85,8 @@ module.exports = {
   findPublicById,
   updateProfile,
   updatePassword,
-  setActiveStatus
+  setActiveStatus,
+  findAll,
+  updateAiBriefing,
+  getAiBriefing
 };

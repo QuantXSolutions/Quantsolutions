@@ -1,102 +1,118 @@
 import { useEffect, useState } from 'react';
-import api from '../lib/api';
-import Sidebar from '../components/dashboard/Sidebar';
-import BottomNav from '../components/dashboard/BottomNav';
+import { useAuth } from '../hooks/useAuth.js';
+import { getTransactionsRequest } from '../api/transactionApi.js';
+import { formatCurrency } from '../utils/formatCurrency.js';
+import { formatDate } from '../utils/formatDate.js';
+import DashboardShell from '../components/dashboard/DashboardShell.jsx';
+import Loader from '../components/common/Loader.jsx';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 15;
 
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+const statusStyles = {
+  approved: 'bg-green-100 text-green-800',
+  pending: 'bg-yellow-100 text-yellow-900',
+  rejected: 'bg-red-100 text-red-800'
+};
 
-export default function ActivityPage() {
-  const [page, setPage] = useState(1);
-  const [items, setItems] = useState([]);
+function ActivityPage() {
+  const { user } = useAuth();
+  const [transactions, setTransactions] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    let cancelled = false;
+    let isMounted = true;
     setLoading(true);
-
-    api
-      .get('/activity', { params: { limit: PAGE_SIZE, page } })
-      .then((res) => {
-        if (cancelled) return;
-        setItems(res.data.items ?? res.data);
-        setTotalCount(res.data.totalCount ?? (res.data.items ?? res.data).length);
+    getTransactionsRequest({ limit: PAGE_SIZE, offset: page * PAGE_SIZE })
+      .then(({ data }) => {
+        if (!isMounted) return;
+        setTransactions(data.transactions || []);
+        setTotalCount(data.totalCount || 0);
       })
       .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (isMounted) setLoading(false);
       });
-
     return () => {
-      cancelled = true;
+      isMounted = false;
     };
   }, [page]);
 
-  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
+  const totalPages = Math.max(Math.ceil(totalCount / PAGE_SIZE), 1);
 
   return (
-    <div className="min-h-screen flex bg-bg-base">
-      <Sidebar />
-      <main className="flex-1 px-5 md:px-7 py-6 pb-24 md:pb-6">
-        <h1 className="font-display text-xl font-medium text-brand-black mb-5">All activity</h1>
+    <DashboardShell user={user}>
+      <div className="px-4 py-6 sm:px-6 md:px-10 md:py-10">
+        <h1 className="font-display text-2xl font-medium text-brand-black">All Activity</h1>
+        <p className="mt-1 text-sm text-gray-500">{totalCount} total transactions</p>
 
-        {loading ? (
-          <p className="text-sm text-gray-500">Loading…</p>
-        ) : (
-          <>
-            <div className="flex flex-col gap-2 mb-6">
-              {items.map((item) => {
-                const isPositive = item.amount >= 0;
-                return (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between bg-brand-offwhite rounded-lg px-4 py-3"
-                  >
-                    <div>
-                      <p className="text-sm text-brand-black">{item.description}</p>
-                      <p className="text-xs text-gray-500 font-mono">{item.date}</p>
-                    </div>
-                    <p
-                      className={`font-mono text-sm ${
-                        isPositive ? 'text-brand-positive' : 'text-gray-500'
-                      }`}
-                    >
-                      {isPositive ? '+' : ''}
-                      {currencyFormatter.format(item.amount)}
-                    </p>
-                  </div>
-                );
-              })}
+        <div className="mt-6 rounded-2xl bg-brand-offwhite p-6">
+          {loading ? (
+            <Loader label="Loading activity..." />
+          ) : transactions.length === 0 ? (
+            <p className="py-8 text-center text-sm text-gray-400">No activity yet.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-black/10 text-xs uppercase tracking-wider text-gray-500">
+                    <th className="py-3 pr-4">Reference</th>
+                    <th className="py-3 pr-4">Type</th>
+                    <th className="py-3 pr-4">Amount</th>
+                    <th className="py-3 pr-4">Status</th>
+                    <th className="py-3 pr-4">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {transactions.map((tx) => (
+                    <tr key={tx.id} className="border-b border-black/10">
+                      <td className="py-3 pr-4 font-mono text-xs text-gray-500">{tx.reference}</td>
+                      <td className="py-3 pr-4 capitalize text-brand-black">{tx.type}</td>
+                      <td className="py-3 pr-4 font-mono font-medium text-brand-black">
+                        {formatCurrency(tx.amount)}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
+                            statusStyles[tx.status] || 'bg-gray-100 text-gray-700'
+                          }`}
+                        >
+                          {tx.status}
+                        </span>
+                      </td>
+                      <td className="py-3 pr-4 text-gray-500">{formatDate(tx.createdAt)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+          )}
 
-            <div className="flex items-center gap-3">
+          {totalPages > 1 && (
+            <div className="mt-6 flex items-center justify-between text-sm text-gray-600">
               <button
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-                disabled={page === 1}
-                className="text-xs font-medium text-brand-black disabled:text-gray-300"
+                className="btn btn-outline disabled:opacity-40"
+                disabled={page === 0}
+                onClick={() => setPage((p) => Math.max(p - 1, 0))}
               >
-                ← Previous
+                Previous
               </button>
-              <span className="text-xs text-gray-500 font-mono">
-                Page {page} of {totalPages}
+              <span>
+                Page {page + 1} of {totalPages}
               </span>
               <button
-                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                disabled={page === totalPages}
-                className="text-xs font-medium text-brand-black disabled:text-gray-300"
+                className="btn btn-outline disabled:opacity-40"
+                disabled={page + 1 >= totalPages}
+                onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
               >
-                Next →
+                Next
               </button>
             </div>
-          </>
-        )}
-      </main>
-      <BottomNav />
-    </div>
+          )}
+        </div>
+      </div>
+    </DashboardShell>
   );
 }
+
+export default ActivityPage;

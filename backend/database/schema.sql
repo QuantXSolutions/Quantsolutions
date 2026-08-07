@@ -293,3 +293,48 @@ CREATE TABLE IF NOT EXISTS plan_performance_entries (
 
 CREATE INDEX IF NOT EXISTS idx_plan_performance_investment_id
   ON plan_performance_entries (investment_id);
+
+-- =========================================================
+-- Live chat: one support conversation per client, with an
+-- admin-side inbox across every conversation.
+-- Safe to re-run: guarded with IF NOT EXISTS throughout.
+-- =========================================================
+CREATE TABLE IF NOT EXISTS chat_conversations (
+  id             UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id        UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status         VARCHAR(20) NOT NULL DEFAULT 'open',
+  last_message_at TIMESTAMPTZ,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id)
+);
+
+ALTER TABLE chat_conversations DROP CONSTRAINT IF EXISTS chat_conversations_status_check;
+ALTER TABLE chat_conversations ADD CONSTRAINT chat_conversations_status_check
+  CHECK (status IN ('open', 'closed'));
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  conversation_id UUID NOT NULL REFERENCES chat_conversations(id) ON DELETE CASCADE,
+  sender_id       UUID REFERENCES users(id) ON DELETE SET NULL,
+  sender_role     VARCHAR(10) NOT NULL,
+  body            TEXT NOT NULL,
+  read_by_user_at  TIMESTAMPTZ,
+  read_by_admin_at TIMESTAMPTZ,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE chat_messages DROP CONSTRAINT IF EXISTS chat_messages_sender_role_check;
+ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_sender_role_check
+  CHECK (sender_role IN ('user', 'admin'));
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_conversation_id
+  ON chat_messages (conversation_id);
+
+CREATE INDEX IF NOT EXISTS idx_chat_conversations_status
+  ON chat_conversations (status);
+
+-- Admin-editable AI briefing text shown on a client's dashboard. NULL means
+-- the frontend falls back to its own computed sentence from real ROI data.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_briefing TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_briefing_updated_at TIMESTAMPTZ;

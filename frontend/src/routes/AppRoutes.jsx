@@ -11,6 +11,7 @@ import ContactPage from '../pages/ContactPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
+import ActivityPage from '../pages/ActivityPage.jsx';
 import InvestmentPlansPage from '../pages/InvestmentPlansPage.jsx';
 import DepositRequestPage from '../pages/DepositRequestPage.jsx';
 import WithdrawalRequestPage from '../pages/WithdrawalRequestPage.jsx';
@@ -40,6 +41,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/activity"
+        element={
+          <ProtectedRoute>
+            <ActivityPage />
           </ProtectedRoute>
         }
       />

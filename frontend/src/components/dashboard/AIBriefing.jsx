@@ -1,12 +1,28 @@
-export default function AIBriefing({ message }) {
-  if (!message) return null;
+// Uses the admin-set briefing text when present (see Admin > Clients).
+// Falls back to a templated sentence computed from real ROI/plan data when
+// no admin has set one yet — this fallback is not a genuine AI generation,
+// just a plain computed sentence, kept honest in this comment.
+function computedFallback({ activePlans, roiPercent }) {
+  if (!activePlans) {
+    return 'Once you have an active plan, you\'ll see performance commentary here.';
+  }
+  if (roiPercent > 0) {
+    return `Your portfolio is up ${roiPercent}% since inception, tracking positively across ${activePlans} active plan${activePlans > 1 ? 's' : ''}.`;
+  }
+  if (roiPercent < 0) {
+    return `Your portfolio is down ${Math.abs(roiPercent)}% since inception. Markets fluctuate — this reflects real recorded performance, not a projection.`;
+  }
+  return 'Your portfolio value is holding steady since inception.';
+}
 
+function AIBriefing({ briefingText, activePlans, roiPercent }) {
+  const text = briefingText || computedFallback({ activePlans, roiPercent });
   return (
-    <div className="mb-5">
-      <p className="text-sm text-gray-500 mb-2.5">AI briefing</p>
-      <div className="bg-brand-dark rounded-lg p-3">
-        <p className="text-xs text-brand-offwhite leading-relaxed">{message}</p>
-      </div>
+    <div className="rounded-2xl bg-brand-black p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-white/40">AI briefing</p>
+      <p className="mt-2 text-sm text-brand-offwhite">{text}</p>
     </div>
   );
 }
+
+export default AIBriefing;

@@ -1,42 +1,39 @@
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+import { formatCurrency } from '../../utils/formatCurrency.js';
 
-function PlanCard({ name, value, fullWidth }) {
+function PlanCard({ plan }) {
   return (
-    <div className={`bg-brand-offwhite rounded-lg p-3.5 ${fullWidth ? 'col-span-2' : ''}`}>
-      <p className="text-sm text-gray-500 mb-0.5">{name}</p>
-      <p className="font-mono text-lg font-medium text-brand-black">
-        {currencyFormatter.format(value)}
+    <div className="rounded-2xl bg-brand-offwhite p-5">
+      <p className="text-sm text-gray-500">{plan.planName}</p>
+      <p className="mt-1 font-mono text-lg font-medium text-brand-black">
+        {formatCurrency(plan.currentValue)}
       </p>
     </div>
   );
 }
 
-/**
- * plans: array of { id, name, value }
- * - 1 plan: renders full-width, no grid
- * - 2+ plans: 2-column grid, wraps naturally for 3+
- */
-export default function ActivePlans({ plans }) {
-  if (!plans || plans.length === 0) return null;
-
-  const isSinglePlan = plans.length === 1;
+function ActivePlans({ plans }) {
+  if (!plans || plans.length === 0) {
+    return (
+      <div className="rounded-2xl bg-brand-offwhite p-6 text-sm text-gray-400">
+        No active plans yet.
+      </div>
+    );
+  }
 
   return (
-    <div className="mb-5">
-      <p className="text-sm text-gray-500 mb-2.5">Active plans</p>
-      {isSinglePlan ? (
-        <PlanCard {...plans[0]} fullWidth />
+    <div>
+      <h3 className="mb-3 font-display text-sm text-gray-600">Active plans</h3>
+      {plans.length === 1 ? (
+        <PlanCard plan={plans[0]} />
       ) : (
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-4">
           {plans.map((plan) => (
-            <PlanCard key={plan.id} {...plan} />
+            <PlanCard key={plan.id} plan={plan} />
           ))}
         </div>
       )}
     </div>
   );
 }
+
+export default ActivePlans;

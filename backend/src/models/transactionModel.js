@@ -9,15 +9,22 @@ const PUBLIC_COLUMNS = `
 // when deposits/withdrawals are inserted or have their status updated.
 // This module only reads the ledger — it never writes to it directly.
 
-async function findByUser(userId, limit = 50) {
+async function findByUser(userId, limit = 50, offset = 0) {
   const result = await query(
     `SELECT ${PUBLIC_COLUMNS} FROM transactions
      WHERE user_id = $1
      ORDER BY created_at DESC
-     LIMIT $2`,
-    [userId, limit]
+     LIMIT $2 OFFSET $3`,
+    [userId, limit, offset]
   );
   return result.rows;
+}
+
+async function countByUser(userId) {
+  const result = await query('SELECT COUNT(*)::int AS count FROM transactions WHERE user_id = $1', [
+    userId
+  ]);
+  return result.rows[0].count;
 }
 
 async function findAll(limit = 100) {
@@ -40,4 +47,4 @@ async function getAccountSummaryByUser(userId) {
   return result.rows[0];
 }
 
-module.exports = { findByUser, findAll, getAccountSummaryByUser };
+module.exports = { findByUser, findAll, countByUser, getAccountSummaryByUser };

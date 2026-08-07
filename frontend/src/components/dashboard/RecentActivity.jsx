@@ -1,49 +1,80 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getTransactionsRequest } from '../../api/transactionApi.js';
+import { formatCurrency } from '../../utils/formatCurrency.js';
+import { formatRelativeTime } from '../../utils/formatRelativeTime.js';
 
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  maximumFractionDigits: 0
-});
+const statusStyles = {
+  approved: 'bg-green-100 text-green-800',
+  pending: 'bg-yellow-100 text-yellow-900',
+  rejected: 'bg-red-100 text-red-800'
+};
 
-/**
- * items: already capped to 4 by the API call (fetched with limit=4).
- * totalCount: the real total across all history, used only to decide
- * whether "View all activity" should render, never used to slice here.
- */
-export default function RecentActivity({ items, totalCount }) {
+function RecentActivity() {
+  const [transactions, setTransactions] = useState([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+    getTransactionsRequest({ limit: 4 })
+      .then(({ data }) => {
+        if (!isMounted) return;
+        setTransactions(data.transactions || []);
+        setTotalCount(data.totalCount || 0);
+      })
+      .catch(() => {
+        if (isMounted) {
+          setTransactions([]);
+          setTotalCount(0);
+        }
+      })
+      .finally(() => {
+        if (isMounted) setLoading(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
-    <div className="mb-5">
-      <p className="text-sm text-gray-500 mb-2.5">Recent activity</p>
-      <div className="flex flex-col gap-2">
-        {items.map((item) => {
-          const isPositive = item.amount >= 0;
-          return (
+    <div>
+      <h3 className="mb-3 text-sm text-gray-600">Recent activity</h3>
+
+      {loading ? (
+        <p className="text-sm text-gray-400">Loading...</p>
+      ) : transactions.length === 0 ? (
+        <p className="text-sm text-gray-400">No activity yet.</p>
+      ) : (
+        <div className="space-y-2">
+          {transactions.map((tx) => (
             <div
-              key={item.id}
-              className="flex items-center justify-between bg-brand-offwhite rounded-lg px-3.5 py-2.5"
+              key={tx.id}
+              className="flex items-center justify-between gap-3 rounded-xl bg-brand-offwhite px-4 py-3.5"
             >
-              <p className="text-sm text-brand-black">{item.description}</p>
-              <p
-                className={`font-mono text-xs ${
-                  isPositive ? 'text-brand-positive' : 'text-gray-500'
-                }`}
-              >
-                {isPositive ? '+' : ''}
-                {currencyFormatter.format(item.amount)}
-              </p>
+              <span className="text-sm capitalize text-brand-black">{tx.type}</span>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-sm text-brand-black">
+                  {tx.type === 'withdrawal' ? '-' : '+'}
+                  {formatCurrency(tx.amount)}
+                </span>
+                <span className="text-xs text-gray-400">{formatRelativeTime(tx.createdAt)}</span>
+              </div>
             </div>
-          );
-        })}
-      </div>
-      {totalCount > items.length && (
+          ))}
+        </div>
+      )}
+
+      {totalCount > 4 && (
         <Link
-          to="/activity"
-          className="inline-block mt-3 text-xs font-medium text-brand-black hover:text-brand-yellowDark transition-colors"
+          to="/dashboard/activity"
+          className="mt-3 inline-block text-sm font-medium text-brand-yellowDark hover:underline"
         >
-          View all activity →
+          View all activity
         </Link>
       )}
     </div>
   );
 }
+
+export default RecentActivity;

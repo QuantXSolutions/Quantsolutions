@@ -14,7 +14,9 @@ import {
   rejectPlanSelectionRequest,
   updatePlanSelectionValueRequest,
   getAllPlanPerformanceRequest,
-  applyPlanPerformanceRequest
+  applyPlanPerformanceRequest,
+  getAllUsersRequest,
+  updateUserBriefingRequest
 } from '../api/adminApi.js';
 import { getInvestmentsRequest } from '../api/investmentApi.js';
 import { formatCurrency } from '../utils/formatCurrency.js';
@@ -479,6 +481,136 @@ function PlanPerformanceTab() {
   );
 }
 
+function ClientBriefingsTab() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [textInput, setTextInput] = useState('');
+  const [savingId, setSavingId] = useState(null);
+  const [search, setSearch] = useState('');
+
+  const loadUsers = async () => {
+    setLoading(true);
+    try {
+      const { data } = await getAllUsersRequest();
+      setUsers(data.users || []);
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to load clients.' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadUsers();
+  }, []);
+
+  const startEditing = (user) => {
+    setEditingId(user.id);
+    setTextInput(user.aiBriefing || '');
+    setMessage(null);
+  };
+
+  const handleSave = async (userId) => {
+    setSavingId(userId);
+    try {
+      await updateUserBriefingRequest(userId, textInput.trim());
+      setMessage({ type: 'success', text: 'Briefing updated.' });
+      setEditingId(null);
+      await loadUsers();
+    } catch (err) {
+      setMessage({
+        type: 'error',
+        text: err.response?.data?.message || 'Unable to update briefing.'
+      });
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const filteredUsers = users.filter((u) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      u.email.toLowerCase().includes(q) ||
+      `${u.firstName} ${u.lastName}`.toLowerCase().includes(q)
+    );
+  });
+
+  if (loading) return <Loader label="Loading clients..." />;
+
+  return (
+    <div>
+      <p className="mb-4 text-sm text-gray-500">
+        Set the AI briefing sentence shown on a client's dashboard. Leave blank to fall back to
+        an automatically computed sentence based on their real ROI.
+      </p>
+
+      {message && (
+        <div className="mb-4">
+          <Alert variant={message.type} onClose={() => setMessage(null)}>
+            {message.text}
+          </Alert>
+        </div>
+      )}
+
+      <Input
+        placeholder="Search by name or email..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="mb-4"
+      />
+
+      <div className="space-y-3">
+        {filteredUsers.map((user) => (
+          <div key={user.id} className="rounded-lg border border-white/10 p-4">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-white">
+                  {user.firstName} {user.lastName}
+                </p>
+                <p className="text-xs text-gray-500">{user.email}</p>
+              </div>
+              {editingId !== user.id && (
+                <Button variant="outline" onClick={() => startEditing(user)}>
+                  {user.aiBriefing ? 'Edit briefing' : 'Set briefing'}
+                </Button>
+              )}
+            </div>
+
+            {user.aiBriefing && editingId !== user.id && (
+              <p className="mt-3 rounded-md bg-black/20 p-3 text-sm text-gray-300">
+                {user.aiBriefing}
+              </p>
+            )}
+
+            {editingId === user.id && (
+              <div className="mt-3">
+                <textarea
+                  rows={3}
+                  value={textInput}
+                  onChange={(e) => setTextInput(e.target.value)}
+                  placeholder="e.g. Growth Plan tracking 1.4pts above model target this period."
+                  className="input-field resize-none"
+                />
+                <div className="mt-2 flex gap-2">
+                  <Button onClick={() => handleSave(user.id)} disabled={savingId === user.id}>
+                    {savingId === user.id ? 'Saving...' : 'Save'}
+                  </Button>
+                  <Button variant="outline" onClick={() => setEditingId(null)}>
+                    Cancel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState('deposits');
   const [deposits, setDeposits] = useState([]);
@@ -564,7 +696,8 @@ function AdminDashboardPage() {
     { key: 'deposits', label: 'Deposit Requests', badge: pendingDepositsCount },
     { key: 'withdrawals', label: 'Withdrawal Requests', badge: pendingWithdrawalsCount },
     { key: 'plan-selections', label: 'Plan Selections' },
-    { key: 'plan-performance', label: 'Plan Performance' }
+    { key: 'plan-performance', label: 'Plan Performance' },
+    { key: 'client-briefings', label: 'Client Briefings' }
   ];
 
   return (
@@ -641,6 +774,7 @@ function AdminDashboardPage() {
           ))}
         {activeTab === 'plan-selections' && <PlanSelectionsTab />}
         {activeTab === 'plan-performance' && <PlanPerformanceTab />}
+        {activeTab === 'client-briefings' && <ClientBriefingsTab />}
       </Card>
     </div>
   );

@@ -15,6 +15,7 @@ const userInvestmentModel = require('../models/userInvestmentModel');
 const { updateValueValidator } = require('../validators/userInvestmentValidator');
 const planPerformanceModel = require('../models/planPerformanceModel');
 const { applyPeriodReturnValidator } = require('../validators/planPerformanceValidator');
+const userModel = require('../models/userModel');
 const { success, failure } = require('../utils/apiResponse');
 const validateRequest = require('../middleware/validateRequest');
 const authMiddleware = require('../middleware/authMiddleware');
@@ -117,5 +118,28 @@ router.post(
     }
   }
 );
+
+// Clients: list, and manually set the AI briefing sentence shown on a
+// client's dashboard. Left blank, the dashboard falls back to a computed
+// sentence from real ROI data instead.
+router.get('/users', async (req, res, next) => {
+  try {
+    const users = await userModel.findAll();
+    return success(res, 200, 'Users retrieved successfully.', { users });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.put('/users/:userId/briefing', async (req, res, next) => {
+  try {
+    const { text } = req.body;
+    const updated = await userModel.updateAiBriefing(req.params.userId, text);
+    if (!updated) return failure(res, 404, 'User not found.');
+    return success(res, 200, 'AI briefing updated.', { user: updated });
+  } catch (error) {
+    return next(error);
+  }
+});
 
 module.exports = router;

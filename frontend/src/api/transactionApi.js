@@ -1,6 +1,7 @@
 import axiosClient from './axiosClient.js';
 
-export const getTransactionsRequest = () => axiosClient.get('/transactions');
+export const getTransactionsRequest = (params = {}) =>
+  axiosClient.get('/transactions', { params });
 
 export const createDepositRequest = (payload) => axiosClient.post('/deposits', payload);
 
