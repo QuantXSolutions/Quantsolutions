@@ -16,7 +16,10 @@ import {
   getAllPlanPerformanceRequest,
   applyPlanPerformanceRequest,
   getAllUsersRequest,
-  updateUserBriefingRequest
+  updateUserBriefingRequest,
+  getClientAllocationRequest,
+  updateClientAllocationRequest,
+  clearClientAllocationRequest
 } from '../api/adminApi.js';
 import { getInvestmentsRequest } from '../api/investmentApi.js';
 import { formatCurrency } from '../utils/formatCurrency.js';
@@ -481,12 +484,16 @@ function PlanPerformanceTab() {
   );
 }
 
-function ClientBriefingsTab() {
+const ALLOCATION_CATEGORIES = ['Real Estate', 'Crypto', 'Stocks', 'Renewable Energy', 'Private Credit'];
+
+function ClientDetailsTab() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [textInput, setTextInput] = useState('');
+  const [allocationInputs, setAllocationInputs] = useState({});
+  const [loadingAllocation, setLoadingAllocation] = useState(false);
   const [savingId, setSavingId] = useState(null);
   const [search, setSearch] = useState('');
 
@@ -506,24 +513,69 @@ function ClientBriefingsTab() {
     loadUsers();
   }, []);
 
-  const startEditing = (user) => {
+  const emptyAllocationInputs = () =>
+    ALLOCATION_CATEGORIES.reduce((acc, c) => ({ ...acc, [c]: '' }), {});
+
+  const startEditing = async (user) => {
     setEditingId(user.id);
     setTextInput(user.aiBriefing || '');
+    setAllocationInputs(emptyAllocationInputs());
     setMessage(null);
+    setLoadingAllocation(true);
+    try {
+      const { data } = await getClientAllocationRequest(user.id);
+      const filled = emptyAllocationInputs();
+      (data.allocations || []).forEach((a) => {
+        filled[a.category] = String(a.percentage);
+      });
+      setAllocationInputs(filled);
+    } catch (err) {
+      // Leave inputs blank — client just has no override set yet.
+    } finally {
+      setLoadingAllocation(false);
+    }
   };
+
+  const totalAllocation = ALLOCATION_CATEGORIES.reduce(
+    (sum, c) => sum + (Number(allocationInputs[c]) || 0),
+    0
+  );
 
   const handleSave = async (userId) => {
     setSavingId(userId);
     try {
       await updateUserBriefingRequest(userId, textInput.trim());
-      setMessage({ type: 'success', text: 'Briefing updated.' });
+
+      const hasAnyAllocationInput = ALLOCATION_CATEGORIES.some((c) => allocationInputs[c] !== '');
+      if (hasAnyAllocationInput) {
+        const allocations = ALLOCATION_CATEGORIES.map((category) => ({
+          category,
+          percentage: Number(allocationInputs[category]) || 0
+        }));
+        await updateClientAllocationRequest(userId, allocations);
+      }
+
+      setMessage({ type: 'success', text: 'Client details updated.' });
       setEditingId(null);
       await loadUsers();
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err.response?.data?.message || 'Unable to update briefing.'
+        text: err.response?.data?.message || 'Unable to update client details.'
       });
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const handleClearAllocation = async (userId) => {
+    setSavingId(userId);
+    try {
+      await clearClientAllocationRequest(userId);
+      setAllocationInputs(emptyAllocationInputs());
+      setMessage({ type: 'success', text: 'Allocation override cleared — showing computed values again.' });
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to clear allocation override.' });
     } finally {
       setSavingId(null);
     }
@@ -543,8 +595,10 @@ function ClientBriefingsTab() {
   return (
     <div>
       <p className="mb-4 text-sm text-gray-500">
-        Set the AI briefing sentence shown on a client's dashboard. Leave blank to fall back to
-        an automatically computed sentence based on their real ROI.
+        Set the AI briefing sentence and asset allocation breakdown shown on a client's
+        dashboard. Leave the briefing blank to fall back to a computed sentence based on real
+        ROI. Leave allocation percentages blank to fall back to the real, investment-derived
+        breakdown.
       </p>
 
       {message && (
@@ -574,7 +628,7 @@ function ClientBriefingsTab() {
               </div>
               {editingId !== user.id && (
                 <Button variant="outline" onClick={() => startEditing(user)}>
-                  {user.aiBriefing ? 'Edit briefing' : 'Set briefing'}
+                  Edit
                 </Button>
               )}
             </div>
@@ -586,17 +640,74 @@ function ClientBriefingsTab() {
             )}
 
             {editingId === user.id && (
-              <div className="mt-3">
-                <textarea
-                  rows={3}
-                  value={textInput}
-                  onChange={(e) => setTextInput(e.target.value)}
-                  placeholder="e.g. Growth Plan tracking 1.4pts above model target this period."
-                  className="input-field resize-none"
-                />
-                <div className="mt-2 flex gap-2">
+              <div className="mt-4 space-y-5">
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    AI briefing
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={textInput}
+                    onChange={(e) => setTextInput(e.target.value)}
+                    placeholder="e.g. Growth Plan tracking 1.4pts above model target this period."
+                    className="input-field resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    Asset allocation (%)
+                  </label>
+                  {loadingAllocation ? (
+                    <p className="text-sm text-gray-500">Loading current allocation...</p>
+                  ) : (
+                    <>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                        {ALLOCATION_CATEGORIES.map((category) => (
+                          <div key={category}>
+                            <label className="mb-1 block text-xs text-gray-500">{category}</label>
+                            <input
+                              type="number"
+                              min="0"
+                              max="100"
+                              step="0.1"
+                              value={allocationInputs[category] ?? ''}
+                              onChange={(e) =>
+                                setAllocationInputs((prev) => ({
+                                  ...prev,
+                                  [category]: e.target.value
+                                }))
+                              }
+                              placeholder="0"
+                              className="input-field"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                      <p
+                        className={`mt-2 text-xs ${
+                          totalAllocation === 0 || totalAllocation === 100
+                            ? 'text-gray-500'
+                            : 'text-yellow-500'
+                        }`}
+                      >
+                        Total: {totalAllocation}%
+                        {totalAllocation !== 0 && totalAllocation !== 100 && ' — should usually add up to 100%'}
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap gap-2">
                   <Button onClick={() => handleSave(user.id)} disabled={savingId === user.id}>
                     {savingId === user.id ? 'Saving...' : 'Save'}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => handleClearAllocation(user.id)}
+                    disabled={savingId === user.id}
+                  >
+                    Reset allocation to computed
                   </Button>
                   <Button variant="outline" onClick={() => setEditingId(null)}>
                     Cancel
@@ -697,7 +808,7 @@ function AdminDashboardPage() {
     { key: 'withdrawals', label: 'Withdrawal Requests', badge: pendingWithdrawalsCount },
     { key: 'plan-selections', label: 'Plan Selections' },
     { key: 'plan-performance', label: 'Plan Performance' },
-    { key: 'client-briefings', label: 'Client Briefings' }
+    { key: 'client-briefings', label: 'Client Details' }
   ];
 
   return (
@@ -774,7 +885,7 @@ function AdminDashboardPage() {
           ))}
         {activeTab === 'plan-selections' && <PlanSelectionsTab />}
         {activeTab === 'plan-performance' && <PlanPerformanceTab />}
-        {activeTab === 'client-briefings' && <ClientBriefingsTab />}
+        {activeTab === 'client-briefings' && <ClientDetailsTab />}
       </Card>
     </div>
   );

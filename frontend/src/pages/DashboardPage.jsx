@@ -46,8 +46,8 @@ function DashboardPage() {
 
   return (
     <DashboardShell user={user}>
-      <div className="px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        <h1 className="font-display text-2xl font-medium text-brand-black">
+      <div className="px-4 py-4 sm:px-6 md:px-10 md:py-10">
+        <h1 className="hidden font-display text-2xl font-medium text-brand-black md:block">
           Welcome{user?.firstName ? `, ${user.firstName}` : ''}
         </h1>
 
@@ -56,9 +56,9 @@ function DashboardPage() {
             <Loader label="Loading your dashboard..." />
           </div>
         ) : (
-          <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-start">
+          <div className="flex flex-col gap-6 md:mt-6 md:flex-row md:items-start md:gap-8">
             {/* Main column */}
-            <div className="flex-1 space-y-6">
+            <div className="flex-1 space-y-4 md:space-y-6">
               <SummaryLine
                 portfolioValue={summary?.portfolioValue || 0}
                 roiPercent={overview?.roiPercent || 0}
@@ -72,7 +72,7 @@ function DashboardPage() {
             {/* Right rail: profile, briefing, plans, allocation (desktop).
                 On mobile this same block re-orders to: recent activity,
                 briefing, plans, allocation, per spec. */}
-            <div className="space-y-6 md:w-80 md:shrink-0">
+            <div className="space-y-4 md:w-80 md:shrink-0 md:space-y-6">
               <ProfileRail user={user} planTier={planTier} />
               <div className="md:hidden">
                 <RecentActivity />

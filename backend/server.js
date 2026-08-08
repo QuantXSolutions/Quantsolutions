@@ -1,9 +1,11 @@
 require('dotenv').config();
 
+const http = require('http');
 const app = require('./src/app');
 const { env } = require('./src/config/env');
 const { initDb, pool } = require('./src/config/db');
 const { verifyTransporter } = require('./src/config/mailer');
+const { initChatSocket } = require('./src/realtime/chatSocket');
 const logger = require('./src/utils/logger');
 
 async function start() {
@@ -16,7 +18,10 @@ async function start() {
 
   await verifyTransporter();
 
-  const server = app.listen(env.port, () => {
+  const httpServer = http.createServer(app);
+  initChatSocket(httpServer);
+
+  const server = httpServer.listen(env.port, () => {
     logger.info(`QuantSolutions API running on port ${env.port} [${env.nodeEnv}]`);
   });
 

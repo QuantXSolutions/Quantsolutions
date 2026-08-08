@@ -30,3 +30,12 @@ export const getAllUsersRequest = () => axiosClient.get('/admin/users');
 
 export const updateUserBriefingRequest = (userId, text) =>
   axiosClient.put(`/admin/users/${userId}/briefing`, { text });
+
+export const getClientAllocationRequest = (userId) =>
+  axiosClient.get(`/admin/users/${userId}/allocation`);
+
+export const updateClientAllocationRequest = (userId, allocations) =>
+  axiosClient.put(`/admin/users/${userId}/allocation`, { allocations });
+
+export const clearClientAllocationRequest = (userId) =>
+  axiosClient.delete(`/admin/users/${userId}/allocation`);

@@ -16,6 +16,7 @@ const withdrawalRoutes = require('./routes/withdrawalRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const userInvestmentRoutes = require('./routes/userInvestmentRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 
@@ -58,6 +59,7 @@ app.use('/api/withdrawals', withdrawalRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/user-investments', userInvestmentRoutes);
+app.use('/api/chat', chatRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Resource not found.' });

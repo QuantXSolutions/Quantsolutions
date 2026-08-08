@@ -1,6 +1,7 @@
 const transactionModel = require('../models/transactionModel');
 const portfolioModel = require('../models/portfolioModel');
 const userModel = require('../models/userModel');
+const allocationModel = require('../models/allocationModel');
 
 async function getSummary(user) {
   const totals = await transactionModel.getAccountSummaryByUser(user.id);
@@ -37,6 +38,10 @@ async function getSummary(user) {
 async function getOverview(user) {
   const investments = await portfolioModel.getActiveInvestmentsWithPlan(user.id);
   const aiBriefing = await userModel.getAiBriefing(user.id);
+  const allocationOverride = await allocationModel.getForUser(user.id);
+  const overrideAllocation = allocationOverride.length
+    ? allocationOverride.map((row) => ({ label: row.category, value: Number(row.percentage) }))
+    : null;
 
   if (investments.length === 0) {
     return {
@@ -45,7 +50,7 @@ async function getOverview(user) {
       roiPercent: 0,
       activePlans: 0,
       growthSeries: [],
-      allocation: [],
+      allocation: overrideAllocation || [],
       aiBriefing
     };
   }
@@ -111,10 +116,11 @@ async function getOverview(user) {
     const label = inv.planCategory || 'Other';
     allocationMap.set(label, (allocationMap.get(label) || 0) + Number(inv.currentValue));
   });
-  const allocation = Array.from(allocationMap.entries()).map(([label, value]) => ({
+  const computedAllocation = Array.from(allocationMap.entries()).map(([label, value]) => ({
     label,
     value: Number(value.toFixed(2))
   }));
+  const allocation = overrideAllocation || computedAllocation;
 
   return {
     totalInvested,

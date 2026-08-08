@@ -16,6 +16,7 @@ const { updateValueValidator } = require('../validators/userInvestmentValidator'
 const planPerformanceModel = require('../models/planPerformanceModel');
 const { applyPeriodReturnValidator } = require('../validators/planPerformanceValidator');
 const userModel = require('../models/userModel');
+const allocationModel = require('../models/allocationModel');
 const { success, failure } = require('../utils/apiResponse');
 const validateRequest = require('../middleware/validateRequest');
 const authMiddleware = require('../middleware/authMiddleware');
@@ -137,6 +138,40 @@ router.put('/users/:userId/briefing', async (req, res, next) => {
     const updated = await userModel.updateAiBriefing(req.params.userId, text);
     if (!updated) return failure(res, 404, 'User not found.');
     return success(res, 200, 'AI briefing updated.', { user: updated });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.get('/users/:userId/allocation', async (req, res, next) => {
+  try {
+    const allocations = await allocationModel.getForUser(req.params.userId);
+    return success(res, 200, 'Allocation retrieved successfully.', {
+      allocations,
+      categories: allocationModel.CATEGORIES
+    });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.put('/users/:userId/allocation', async (req, res, next) => {
+  try {
+    const { allocations } = req.body;
+    if (!Array.isArray(allocations)) {
+      return failure(res, 422, 'allocations must be an array of { category, percentage }.');
+    }
+    const updated = await allocationModel.setForUser(req.params.userId, allocations);
+    return success(res, 200, 'Allocation updated.', { allocations: updated });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+router.delete('/users/:userId/allocation', async (req, res, next) => {
+  try {
+    await allocationModel.clearForUser(req.params.userId);
+    return success(res, 200, 'Allocation override cleared. Dashboard will show computed values again.');
   } catch (error) {
     return next(error);
   }

@@ -338,3 +338,15 @@ CREATE INDEX IF NOT EXISTS idx_chat_conversations_status
 -- the frontend falls back to its own computed sentence from real ROI data.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_briefing TEXT;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS ai_briefing_updated_at TIMESTAMPTZ;
+
+-- Admin-editable asset allocation override per client. When rows exist for
+-- a user, the dashboard shows these exact percentages instead of the
+-- computed (real investment category) breakdown.
+CREATE TABLE IF NOT EXISTS client_allocations (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  category   VARCHAR(50) NOT NULL,
+  percentage NUMERIC(5,2) NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, category)
+);
