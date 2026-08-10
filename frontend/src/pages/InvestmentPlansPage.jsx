@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 import Card from '../components/common/Card.jsx';
 import Loader from '../components/common/Loader.jsx';
@@ -181,6 +182,19 @@ function InvestmentPlansPage() {
           team before your capital is allocated.
         </p>
       </div>
+
+      <Link
+        to="/dashboard/tokenized-assets"
+        className="mb-8 flex items-center justify-between rounded-2xl border border-white/10 bg-app-surface p-5 transition-colors hover:bg-white/5"
+      >
+        <div>
+          <p className="text-sm font-medium text-brand-yellow">New</p>
+          <p className="mt-1 text-base text-white">
+            Explore Tokenized Assets: real estate, AI mining, and data centers
+          </p>
+        </div>
+        <span className="text-sm font-medium text-white/50">Explore &rarr;</span>
+      </Link>
 
       {confirmation && (
         <div className="mb-6">

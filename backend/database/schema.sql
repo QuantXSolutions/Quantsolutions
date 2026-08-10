@@ -350,3 +350,78 @@ CREATE TABLE IF NOT EXISTS client_allocations (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (user_id, category)
 );
+
+-- =========================================================
+-- Crypto deposits: add USDC alongside existing BTC/ETH/USDT support,
+-- and add wallet_address/tx_hash so admins can verify on a block
+-- explorer before approving. Safe to re-run.
+-- =========================================================
+ALTER TABLE deposits DROP CONSTRAINT IF EXISTS deposits_method_check;
+ALTER TABLE deposits ADD CONSTRAINT deposits_method_check
+  CHECK (method IN ('bank_transfer', 'wire_transfer', 'check', 'bitcoin', 'ethereum', 'usdt', 'usdc'));
+
+ALTER TABLE deposits ADD COLUMN IF NOT EXISTS wallet_address VARCHAR(255);
+ALTER TABLE deposits ADD COLUMN IF NOT EXISTS tx_hash VARCHAR(255);
+
+ALTER TABLE withdrawals DROP CONSTRAINT IF EXISTS withdrawals_method_check;
+ALTER TABLE withdrawals ADD CONSTRAINT withdrawals_method_check
+  CHECK (method IN ('bank_transfer', 'bitcoin', 'ethereum', 'usdt', 'usdc'));
+
+-- =========================================================
+-- Tokenized assets: fractional purchase into real estate, AI mining
+-- facilities, and data centers. Admin-managed listings; client purchases
+-- go through the same manual-approval pattern as deposits/withdrawals.
+-- =========================================================
+CREATE TABLE IF NOT EXISTS tokenized_assets (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name               VARCHAR(200) NOT NULL,
+  slug               VARCHAR(220) NOT NULL UNIQUE,
+  category           VARCHAR(30) NOT NULL,
+  location           VARCHAR(200),
+  tagline            VARCHAR(300),
+  description        TEXT,
+  highlights         JSONB NOT NULL DEFAULT '[]',
+  image_url          TEXT,
+  pdf_storage_path   TEXT,
+  token_price        NUMERIC(14,2) NOT NULL,
+  min_investment     NUMERIC(14,2) NOT NULL DEFAULT 0,
+  total_raise_target NUMERIC(14,2) NOT NULL DEFAULT 0,
+  amount_raised      NUMERIC(14,2) NOT NULL DEFAULT 0,
+  expected_roi       NUMERIC(6,2),
+  project_launched   DATE,
+  development_status VARCHAR(20) NOT NULL DEFAULT 'open',
+  created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE tokenized_assets DROP CONSTRAINT IF EXISTS tokenized_assets_category_check;
+ALTER TABLE tokenized_assets ADD CONSTRAINT tokenized_assets_category_check
+  CHECK (category IN ('real_estate', 'ai_mining', 'data_center'));
+
+ALTER TABLE tokenized_assets DROP CONSTRAINT IF EXISTS tokenized_assets_status_check;
+ALTER TABLE tokenized_assets ADD CONSTRAINT tokenized_assets_status_check
+  CHECK (development_status IN ('open', 'funded', 'closed'));
+
+CREATE TABLE IF NOT EXISTS tokenized_asset_purchases (
+  id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id           UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  asset_id          UUID NOT NULL REFERENCES tokenized_assets(id) ON DELETE CASCADE,
+  amount_invested   NUMERIC(14,2) NOT NULL,
+  tokens_purchased  NUMERIC(14,4) NOT NULL,
+  funding_source    VARCHAR(20) NOT NULL,
+  linked_deposit_id UUID REFERENCES deposits(id) ON DELETE SET NULL,
+  status            VARCHAR(20) NOT NULL DEFAULT 'pending',
+  requested_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  approved_at       TIMESTAMPTZ
+);
+
+ALTER TABLE tokenized_asset_purchases DROP CONSTRAINT IF EXISTS tap_funding_source_check;
+ALTER TABLE tokenized_asset_purchases ADD CONSTRAINT tap_funding_source_check
+  CHECK (funding_source IN ('balance', 'new_deposit'));
+
+ALTER TABLE tokenized_asset_purchases DROP CONSTRAINT IF EXISTS tap_status_check;
+ALTER TABLE tokenized_asset_purchases ADD CONSTRAINT tap_status_check
+  CHECK (status IN ('pending', 'approved', 'rejected'));
+
+CREATE INDEX IF NOT EXISTS idx_tap_user_id ON tokenized_asset_purchases (user_id);
+CREATE INDEX IF NOT EXISTS idx_tap_asset_id ON tokenized_asset_purchases (asset_id);

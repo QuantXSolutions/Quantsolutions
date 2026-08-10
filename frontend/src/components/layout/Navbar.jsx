@@ -10,6 +10,7 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/investment-solutions', label: 'Solutions' },
+  { to: '/tokenized-assets', label: 'Tokenized Assets' },
   { to: '/our-approach', label: 'Approach' },
   { to: '/faq', label: 'FAQ' }
 ];

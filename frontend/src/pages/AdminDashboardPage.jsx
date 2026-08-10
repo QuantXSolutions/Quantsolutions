@@ -19,7 +19,14 @@ import {
   updateUserBriefingRequest,
   getClientAllocationRequest,
   updateClientAllocationRequest,
-  clearClientAllocationRequest
+  clearClientAllocationRequest,
+  getAdminTokenizedAssetsRequest,
+  createTokenizedAssetRequest,
+  updateTokenizedAssetRequest,
+  deleteTokenizedAssetRequest,
+  getAdminTokenizedPurchasesRequest,
+  approveTokenizedPurchaseRequest,
+  rejectTokenizedPurchaseRequest
 } from '../api/adminApi.js';
 import { getInvestmentsRequest } from '../api/investmentApi.js';
 import { formatCurrency } from '../utils/formatCurrency.js';
@@ -84,7 +91,17 @@ function RequestTable({ rows, type, onUpdateStatus, updatingId }) {
               </td>
               {type === 'deposit' && (
                 <td className="py-3 pr-4 capitalize text-gray-600">
-                  {row.method?.replace('_', ' ')}
+                  <p>{row.method?.replace('_', ' ')}</p>
+                  {row.txHash && (
+                    <p className="mt-0.5 max-w-[220px] truncate text-xs normal-case text-gray-400" title={row.txHash}>
+                      tx: {row.txHash}
+                    </p>
+                  )}
+                  {row.walletAddress && (
+                    <p className="mt-0.5 max-w-[220px] truncate text-xs normal-case text-gray-400" title={row.walletAddress}>
+                      from: {row.walletAddress}
+                    </p>
+                  )}
                 </td>
               )}
               {type === 'withdrawal' && (
@@ -722,6 +739,430 @@ function ClientDetailsTab() {
   );
 }
 
+const ASSET_CATEGORIES = [
+  { value: 'real_estate', label: 'Real estate' },
+  { value: 'ai_mining', label: 'AI mining' },
+  { value: 'data_center', label: 'Data center' }
+];
+const DEV_STATUSES = ['open', 'funded', 'closed'];
+
+function TokenizedAssetForm({ initial, onSaved, onCancel }) {
+  const [form, setForm] = useState({
+    name: initial?.name || '',
+    category: initial?.category || 'real_estate',
+    location: initial?.location || '',
+    tagline: initial?.tagline || '',
+    description: initial?.description || '',
+    highlights: initial?.highlights?.length ? initial.highlights : [''],
+    tokenPrice: initial?.tokenPrice || '',
+    minInvestment: initial?.minInvestment || '',
+    totalRaiseTarget: initial?.totalRaiseTarget || '',
+    expectedRoi: initial?.expectedRoi || '',
+    projectLaunched: initial?.projectLaunched ? initial.projectLaunched.slice(0, 10) : '',
+    developmentStatus: initial?.developmentStatus || 'open'
+  });
+  const [imageFile, setImageFile] = useState(null);
+  const [pdfFile, setPdfFile] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const updateField = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
+  const updateHighlight = (index, value) => {
+    const next = [...form.highlights];
+    next[index] = value;
+    setForm((prev) => ({ ...prev, highlights: next }));
+  };
+  const addHighlight = () =>
+    setForm((prev) => ({ ...prev, highlights: [...prev.highlights, ''] }));
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setSaving(true);
+    try {
+      const data = new FormData();
+      Object.entries(form).forEach(([key, value]) => {
+        if (key === 'highlights') {
+          data.append('highlights', JSON.stringify(value.filter((h) => h.trim())));
+        } else if (value !== '') {
+          data.append(key, value);
+        }
+      });
+      if (imageFile) data.append('image', imageFile);
+      if (pdfFile) data.append('pdf', pdfFile);
+
+      if (initial) {
+        await updateTokenizedAssetRequest(initial.id, data);
+      } else {
+        await createTokenizedAssetRequest(data);
+      }
+      onSaved();
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to save this asset.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-lg border border-white/10 p-5">
+      <h3 className="text-lg font-medium text-white">
+        {initial ? 'Edit tokenized asset' : 'Add tokenized asset'}
+      </h3>
+      {error && (
+        <Alert variant="error" onClose={() => setError('')}>
+          {error}
+        </Alert>
+      )}
+
+      <Input
+        label="Project name"
+        value={form.name}
+        onChange={(e) => updateField('name', e.target.value)}
+        placeholder="Danube Heights"
+        required
+      />
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className="label-field">Category</label>
+          <select
+            value={form.category}
+            onChange={(e) => updateField('category', e.target.value)}
+            className="input-field"
+          >
+            {ASSET_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="label-field">Development status</label>
+          <select
+            value={form.developmentStatus}
+            onChange={(e) => updateField('developmentStatus', e.target.value)}
+            className="input-field"
+          >
+            {DEV_STATUSES.map((s) => (
+              <option key={s} value={s} className="capitalize">
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <Input
+        label="Location"
+        value={form.location}
+        onChange={(e) => updateField('location', e.target.value)}
+        placeholder="Dubai Sports City"
+      />
+      <Input
+        label="Tagline"
+        value={form.tagline}
+        onChange={(e) => updateField('tagline', e.target.value)}
+        placeholder="Your gateway to modern living, tokenized for global investors."
+      />
+
+      <div>
+        <label className="label-field">
+          Short description, keep this brief, full detail belongs in the PDF
+        </label>
+        <textarea
+          rows={3}
+          maxLength={2000}
+          value={form.description}
+          onChange={(e) => updateField('description', e.target.value)}
+          placeholder="A residential development in Dubai Sports City..."
+          className="input-field resize-none"
+        />
+        <p className="mt-1 text-xs text-gray-500">{form.description.length}/2000</p>
+      </div>
+
+      <div>
+        <label className="label-field">Highlights</label>
+        {form.highlights.map((h, i) => (
+          <input
+            key={i}
+            value={h}
+            onChange={(e) => updateHighlight(i, e.target.value)}
+            placeholder="Target 7.5% return over 9 month term"
+            className="input-field mb-2"
+          />
+        ))}
+        <button type="button" onClick={addHighlight} className="text-sm text-brand-yellow hover:underline">
+          + Add highlight
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Input
+          label="Token price (USD)"
+          type="number"
+          step="0.01"
+          value={form.tokenPrice}
+          onChange={(e) => updateField('tokenPrice', e.target.value)}
+          required
+        />
+        <Input
+          label="Min investment (USD)"
+          type="number"
+          step="0.01"
+          value={form.minInvestment}
+          onChange={(e) => updateField('minInvestment', e.target.value)}
+        />
+        <Input
+          label="Total raise target (USD)"
+          type="number"
+          step="0.01"
+          value={form.totalRaiseTarget}
+          onChange={(e) => updateField('totalRaiseTarget', e.target.value)}
+        />
+        <Input
+          label="Expected ROI (%)"
+          type="number"
+          step="0.01"
+          value={form.expectedRoi}
+          onChange={(e) => updateField('expectedRoi', e.target.value)}
+        />
+        <Input
+          label="Project launched"
+          type="date"
+          value={form.projectLaunched}
+          onChange={(e) => updateField('projectLaunched', e.target.value)}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className="label-field">Listing image</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => setImageFile(e.target.files[0])}
+            className="input-field"
+          />
+        </div>
+        <div>
+          <label className="label-field">Offer PDF</label>
+          <input
+            type="file"
+            accept="application/pdf"
+            onChange={(e) => setPdfFile(e.target.files[0])}
+            className="input-field"
+          />
+        </div>
+      </div>
+
+      <div className="flex gap-2">
+        <Button type="submit" disabled={saving}>
+          {saving ? 'Saving...' : initial ? 'Save changes' : 'Create asset'}
+        </Button>
+        <Button type="button" variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+function TokenizedAssetsTab() {
+  const [assets, setAssets] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editing, setEditing] = useState(null);
+  const [showForm, setShowForm] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  const loadAssets = async () => {
+    setLoading(true);
+    try {
+      const { data } = await getAdminTokenizedAssetsRequest();
+      setAssets(data.assets || []);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadAssets();
+  }, []);
+
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this tokenized asset? This cannot be undone.')) return;
+    try {
+      await deleteTokenizedAssetRequest(id);
+      setMessage({ type: 'success', text: 'Asset deleted.' });
+      loadAssets();
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to delete this asset.' });
+    }
+  };
+
+  if (loading) return <Loader label="Loading tokenized assets..." />;
+
+  return (
+    <div>
+      {message && (
+        <div className="mb-4">
+          <Alert variant={message.type} onClose={() => setMessage(null)}>
+            {message.text}
+          </Alert>
+        </div>
+      )}
+
+      {showForm ? (
+        <TokenizedAssetForm
+          initial={editing}
+          onSaved={() => {
+            setShowForm(false);
+            setEditing(null);
+            loadAssets();
+          }}
+          onCancel={() => {
+            setShowForm(false);
+            setEditing(null);
+          }}
+        />
+      ) : (
+        <>
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setShowForm(true);
+            }}
+            className="mb-5"
+          >
+            + Add tokenized asset
+          </Button>
+
+          <div className="space-y-3">
+            {assets.map((asset) => (
+              <div
+                key={asset.id}
+                className="flex flex-col gap-3 rounded-lg border border-white/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div>
+                  <p className="text-sm font-medium text-white">{asset.name}</p>
+                  <p className="text-xs text-gray-500 capitalize">
+                    {asset.category.replace('_', ' ')} &middot; {formatCurrency(asset.tokenPrice)} per
+                    token &middot; {asset.developmentStatus}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setEditing(asset);
+                      setShowForm(true);
+                    }}
+                  >
+                    Edit
+                  </Button>
+                  <Button variant="outline" onClick={() => handleDelete(asset.id)}>
+                    Delete
+                  </Button>
+                </div>
+              </div>
+            ))}
+            {assets.length === 0 && (
+              <p className="text-sm text-gray-500">No tokenized assets listed yet.</p>
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+function TokenizedPurchasesTab() {
+  const [purchases, setPurchases] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState(null);
+
+  const loadPurchases = async () => {
+    setLoading(true);
+    try {
+      const { data } = await getAdminTokenizedPurchasesRequest();
+      setPurchases(data.purchases || []);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadPurchases();
+  }, []);
+
+  const handleDecision = async (id, action) => {
+    try {
+      if (action === 'approve') await approveTokenizedPurchaseRequest(id);
+      else await rejectTokenizedPurchaseRequest(id);
+      setMessage({ type: 'success', text: `Purchase ${action}d.` });
+      loadPurchases();
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to update this purchase.' });
+    }
+  };
+
+  if (loading) return <Loader label="Loading purchase requests..." />;
+
+  return (
+    <div>
+      {message && (
+        <div className="mb-4">
+          <Alert variant={message.type} onClose={() => setMessage(null)}>
+            {message.text}
+          </Alert>
+        </div>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead>
+            <tr className="border-b border-white/10 text-xs uppercase tracking-wider text-gray-500">
+              <th className="py-3 pr-4">Client</th>
+              <th className="py-3 pr-4">Asset</th>
+              <th className="py-3 pr-4">Amount</th>
+              <th className="py-3 pr-4">Funding</th>
+              <th className="py-3 pr-4">Status</th>
+              <th className="py-3 pr-4">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {purchases.map((p) => (
+              <tr key={p.id} className="border-b border-white/10">
+                <td className="py-3 pr-4">
+                  <p className="text-white">{p.clientFirstName} {p.clientLastName}</p>
+                  <p className="text-xs text-gray-500">{p.clientEmail}</p>
+                </td>
+                <td className="py-3 pr-4 text-white">{p.assetName}</td>
+                <td className="py-3 pr-4 font-mono text-white">{formatCurrency(p.amountInvested)}</td>
+                <td className="py-3 pr-4 capitalize text-gray-400">{p.fundingSource.replace('_', ' ')}</td>
+                <td className="py-3 pr-4 capitalize text-gray-400">{p.status}</td>
+                <td className="py-3 pr-4">
+                  {p.status === 'pending' && (
+                    <div className="flex gap-2">
+                      <Button onClick={() => handleDecision(p.id, 'approve')}>Approve</Button>
+                      <Button variant="outline" onClick={() => handleDecision(p.id, 'reject')}>
+                        Reject
+                      </Button>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {purchases.length === 0 && (
+          <p className="py-6 text-center text-sm text-gray-500">No purchase requests yet.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState('deposits');
   const [deposits, setDeposits] = useState([]);
@@ -808,7 +1249,9 @@ function AdminDashboardPage() {
     { key: 'withdrawals', label: 'Withdrawal Requests', badge: pendingWithdrawalsCount },
     { key: 'plan-selections', label: 'Plan Selections' },
     { key: 'plan-performance', label: 'Plan Performance' },
-    { key: 'client-briefings', label: 'Client Details' }
+    { key: 'client-briefings', label: 'Client Details' },
+    { key: 'tokenized-assets', label: 'Tokenized Assets' },
+    { key: 'tokenized-purchases', label: 'Tokenized Purchases' }
   ];
 
   return (
@@ -886,6 +1329,8 @@ function AdminDashboardPage() {
         {activeTab === 'plan-selections' && <PlanSelectionsTab />}
         {activeTab === 'plan-performance' && <PlanPerformanceTab />}
         {activeTab === 'client-briefings' && <ClientDetailsTab />}
+        {activeTab === 'tokenized-assets' && <TokenizedAssetsTab />}
+        {activeTab === 'tokenized-purchases' && <TokenizedPurchasesTab />}
       </Card>
     </div>
   );

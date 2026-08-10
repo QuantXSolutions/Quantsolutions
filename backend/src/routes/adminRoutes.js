@@ -17,6 +17,19 @@ const planPerformanceModel = require('../models/planPerformanceModel');
 const { applyPeriodReturnValidator } = require('../validators/planPerformanceValidator');
 const userModel = require('../models/userModel');
 const allocationModel = require('../models/allocationModel');
+const {
+  uploadFields,
+  listAdmin: listAdminAssets,
+  createAsset,
+  updateAsset,
+  removeAsset
+} = require('../controllers/tokenizedAssetController');
+const {
+  listAdminPurchases,
+  approvePurchase,
+  rejectPurchase
+} = require('../controllers/tokenizedAssetPurchaseController');
+const { assetValidator } = require('../validators/tokenizedAssetValidator');
 const { success, failure } = require('../utils/apiResponse');
 const validateRequest = require('../middleware/validateRequest');
 const authMiddleware = require('../middleware/authMiddleware');
@@ -176,5 +189,29 @@ router.delete('/users/:userId/allocation', async (req, res, next) => {
     return next(error);
   }
 });
+
+// Tokenized asset listings — admin CRUD with image + PDF upload.
+router.get('/tokenized-assets', listAdminAssets);
+router.post(
+  '/tokenized-assets',
+  uploadFields,
+  assetValidator,
+  validateRequest,
+  createAsset
+);
+router.put(
+  '/tokenized-assets/:id',
+  uploadFields,
+  assetValidator,
+  validateRequest,
+  updateAsset
+);
+router.delete('/tokenized-assets/:id', removeAsset);
+
+// Tokenized asset purchase requests — same manual-approval pattern as
+// deposits/withdrawals.
+router.get('/tokenized-asset-purchases', listAdminPurchases);
+router.put('/tokenized-asset-purchases/:id/approve', approvePurchase);
+router.put('/tokenized-asset-purchases/:id/reject', rejectPurchase);
 
 module.exports = router;

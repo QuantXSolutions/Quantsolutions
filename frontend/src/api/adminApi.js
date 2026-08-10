@@ -39,3 +39,27 @@ export const updateClientAllocationRequest = (userId, allocations) =>
 
 export const clearClientAllocationRequest = (userId) =>
   axiosClient.delete(`/admin/users/${userId}/allocation`);
+
+export const getAdminTokenizedAssetsRequest = () => axiosClient.get('/admin/tokenized-assets');
+
+export const createTokenizedAssetRequest = (formData) =>
+  axiosClient.post('/admin/tokenized-assets', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  });
+
+export const updateTokenizedAssetRequest = (id, formData) =>
+  axiosClient.put(`/admin/tokenized-assets/${id}`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' }
+  });
+
+export const deleteTokenizedAssetRequest = (id) =>
+  axiosClient.delete(`/admin/tokenized-assets/${id}`);
+
+export const getAdminTokenizedPurchasesRequest = () =>
+  axiosClient.get('/admin/tokenized-asset-purchases');
+
+export const approveTokenizedPurchaseRequest = (id) =>
+  axiosClient.put(`/admin/tokenized-asset-purchases/${id}/approve`);
+
+export const rejectTokenizedPurchaseRequest = (id) =>
+  axiosClient.put(`/admin/tokenized-asset-purchases/${id}/reject`);

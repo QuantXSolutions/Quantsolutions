@@ -13,6 +13,9 @@ import RegisterPage from '../pages/RegisterPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import ActivityPage from '../pages/ActivityPage.jsx';
 import InvestmentPlansPage from '../pages/InvestmentPlansPage.jsx';
+import TokenizedAssetsPage from '../pages/TokenizedAssetsPage.jsx';
+import TokenizedAssetsGridPage from '../pages/TokenizedAssetsGridPage.jsx';
+import TokenizedAssetDetailPage from '../pages/TokenizedAssetDetailPage.jsx';
 import DepositRequestPage from '../pages/DepositRequestPage.jsx';
 import WithdrawalRequestPage from '../pages/WithdrawalRequestPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
@@ -57,6 +60,23 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <InvestmentPlansPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/tokenized-assets" element={<TokenizedAssetsPage />} />
+      <Route
+        path="/dashboard/tokenized-assets"
+        element={
+          <ProtectedRoute>
+            <TokenizedAssetsGridPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/tokenized-assets/:slug"
+        element={
+          <ProtectedRoute>
+            <TokenizedAssetDetailPage />
           </ProtectedRoute>
         }
       />
