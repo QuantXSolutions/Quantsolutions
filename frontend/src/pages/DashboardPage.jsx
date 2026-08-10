@@ -6,6 +6,7 @@ import DashboardShell from '../components/dashboard/DashboardShell.jsx';
 import SummaryLine from '../components/dashboard/SummaryLine.jsx';
 import PerformanceChart from '../components/dashboard/PerformanceChart.jsx';
 import RecentActivity from '../components/dashboard/RecentActivity.jsx';
+import TokenizedAssetsPreview from '../components/dashboard/TokenizedAssetsPreview.jsx';
 import ActivePlans from '../components/dashboard/ActivePlans.jsx';
 import AIBriefing from '../components/dashboard/AIBriefing.jsx';
 import AllocationDonut from '../components/dashboard/AllocationDonut.jsx';
@@ -66,6 +67,9 @@ function DashboardPage() {
               <PerformanceChart growthSeries={overview?.growthSeries} />
               <div className="hidden md:block">
                 <RecentActivity />
+                <div className="mt-6">
+                  <TokenizedAssetsPreview />
+                </div>
               </div>
             </div>
 
@@ -76,6 +80,9 @@ function DashboardPage() {
               <ProfileRail user={user} planTier={planTier} />
               <div className="md:hidden">
                 <RecentActivity />
+                <div className="mt-6">
+                  <TokenizedAssetsPreview />
+                </div>
               </div>
               <AIBriefing briefingText={overview?.aiBriefing} activePlans={overview?.activePlans || 0} roiPercent={overview?.roiPercent || 0} />
               <ActivePlans plans={plans} />

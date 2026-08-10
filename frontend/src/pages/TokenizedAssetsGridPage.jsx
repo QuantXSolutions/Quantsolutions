@@ -13,11 +13,11 @@ const CATEGORY_BADGES = {
 };
 
 function AssetCard({ asset }) {
-  const badge = CATEGORY_BADGES[asset.category] || { label: asset.category, className: 'bg-white/10 text-white' };
+  const badge = CATEGORY_BADGES[asset.category] || { label: asset.category, className: 'bg-gray-200 text-brand-black' };
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-app-surface">
-      <div className="relative h-40 bg-brand-charcoal">
+    <div className="overflow-hidden rounded-2xl bg-brand-offwhite">
+      <div className="relative h-40 bg-gray-200">
         {asset.imageUrl && (
           <img src={asset.imageUrl} alt={asset.name} className="h-full w-full object-cover" />
         )}
@@ -26,12 +26,12 @@ function AssetCard({ asset }) {
         </span>
       </div>
       <div className="p-5">
-        <h3 className="text-lg font-medium text-white">{asset.name}</h3>
-        {asset.location && <p className="mt-1 text-sm text-white/50">{asset.location}</p>}
+        <h3 className="text-lg font-medium text-brand-black">{asset.name}</h3>
+        {asset.location && <p className="mt-1 text-sm text-gray-500">{asset.location}</p>}
 
         <div className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-white/50">Token price</span>
-          <span className="font-mono font-medium text-white">{formatCurrency(asset.tokenPrice)}</span>
+          <span className="text-gray-500">Token price</span>
+          <span className="font-mono font-medium text-brand-black">{formatCurrency(asset.tokenPrice)}</span>
         </div>
 
         <Link
@@ -67,8 +67,8 @@ function TokenizedAssetsGridPage() {
   return (
     <DashboardShell user={user}>
       <div className="px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        <h1 className="font-display text-2xl font-medium text-white">Tokenized Assets</h1>
-        <p className="mt-1 text-sm text-white/50">
+        <h1 className="font-display text-2xl font-medium text-brand-black">Tokenized Assets</h1>
+        <p className="mt-1 text-sm text-gray-500">
           Fractional real world investment opportunities across real estate, AI mining, and data
           centers.
         </p>
@@ -78,7 +78,7 @@ function TokenizedAssetsGridPage() {
             <Loader label="Loading opportunities..." />
           </div>
         ) : assets.length === 0 ? (
-          <p className="mt-10 text-sm text-white/40">No tokenized assets are listed right now.</p>
+          <p className="mt-10 text-sm text-gray-400">No tokenized assets are listed right now.</p>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {assets.map((asset) => (
