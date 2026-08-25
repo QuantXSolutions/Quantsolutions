@@ -162,9 +162,31 @@ async function notifyAdminOfPlanSelection(user, selection) {
   });
 }
 
+async function sendOtpEmail(user, code) {
+  const html = wrapTemplate(
+    'Verify Your Email',
+    `<p>Hi ${user.firstName},</p>
+     <p>Use the code below to verify your email and finish setting up your QuantX account.
+     This code expires in 10 minutes.</p>
+     <p style="text-align:center;margin:28px 0;">
+       <span style="display:inline-block;font-family:'Courier New',monospace;font-size:32px;
+         letter-spacing:8px;font-weight:bold;color:#0A0A0A;background:#F2B705;
+         padding:14px 24px;border-radius:8px;">${code}</span>
+     </p>
+     <p>If you did not request this, you can safely ignore this email.</p>`
+  );
+
+  await sendMail({
+    to: user.email,
+    subject: `${code} is your QuantX verification code`,
+    html
+  });
+}
+
 module.exports = {
   sendWelcomeEmail,
   sendPasswordChangedEmail,
+  sendOtpEmail,
   notifyAdminOfDepositRequest,
   notifyAdminOfWithdrawalRequest,
   notifyAdminOfPlanSelection

@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState, useCallback } from 'react';
-import { loginRequest, registerRequest } from '../api/authApi.js';
+import { loginRequest, registerRequest, verifyEmailRequest } from '../api/authApi.js';
 import { getProfileRequest } from '../api/userApi.js';
 
 export const AuthContext = createContext(null);
@@ -42,11 +42,16 @@ export function AuthProvider({ children }) {
   const register = async (payload) => {
     setError(null);
     const { data } = await registerRequest(payload);
-    if (data.token) {
-      localStorage.setItem('qs_token', data.token);
-      setUser(data.user);
-    }
+    // No token yet — registration now requires email verification first.
     return data;
+  };
+
+  const verifyEmail = async (email, code) => {
+    setError(null);
+    const { data } = await verifyEmailRequest({ email, code });
+    localStorage.setItem('qs_token', data.token);
+    setUser(data.user);
+    return data.user;
   };
 
   const logout = () => {
@@ -68,6 +73,7 @@ export function AuthProvider({ children }) {
         error,
         login,
         register,
+        verifyEmail,
         logout,
         updateUserInContext,
         refreshUser: loadUser

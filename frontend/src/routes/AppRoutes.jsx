@@ -9,6 +9,7 @@ import InvestorRelationsPage from '../pages/InvestorRelationsPage.jsx';
 import TechnologyPage from '../pages/TechnologyPage.jsx';
 import ContactPage from '../pages/ContactPage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
+import VerifyEmailPage from '../pages/VerifyEmailPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import DashboardPage from '../pages/DashboardPage.jsx';
 import ActivityPage from '../pages/ActivityPage.jsx';
@@ -16,6 +17,7 @@ import InvestmentPlansPage from '../pages/InvestmentPlansPage.jsx';
 import TokenizedAssetsPage from '../pages/TokenizedAssetsPage.jsx';
 import TokenizedAssetsGridPage from '../pages/TokenizedAssetsGridPage.jsx';
 import TokenizedAssetDetailPage from '../pages/TokenizedAssetDetailPage.jsx';
+import KycPage from '../pages/KycPage.jsx';
 import DepositRequestPage from '../pages/DepositRequestPage.jsx';
 import WithdrawalRequestPage from '../pages/WithdrawalRequestPage.jsx';
 import ProfilePage from '../pages/ProfilePage.jsx';
@@ -37,6 +39,7 @@ function AppRoutes() {
       <Route path="/about/technology" element={<TechnologyPage />} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/verify-email" element={<VerifyEmailPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
       <Route
@@ -101,6 +104,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/dashboard/kyc"
+        element={
+          <ProtectedRoute>
+            <KycPage />
           </ProtectedRoute>
         }
       />

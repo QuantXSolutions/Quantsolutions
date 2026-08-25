@@ -49,7 +49,7 @@ function RegisterPage() {
     try {
       const { confirmPassword, ...payload } = form;
       await register(payload);
-      navigate('/dashboard', { replace: true });
+      navigate(`/verify-email?email=${encodeURIComponent(payload.email)}`, { replace: true });
     } catch (error) {
       setServerError(
         error.response?.data?.message || 'Registration failed. Please try again.'

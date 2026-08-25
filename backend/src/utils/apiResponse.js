@@ -6,10 +6,11 @@ function success(res, statusCode, message, data = {}) {
   });
 }
 
-function failure(res, statusCode, message) {
+function failure(res, statusCode, message, data = {}) {
   return res.status(statusCode).json({
     success: false,
-    message
+    message,
+    ...data
   });
 }
 

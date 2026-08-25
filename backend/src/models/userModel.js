@@ -2,7 +2,7 @@ const { query } = require('../config/db');
 
 const PUBLIC_COLUMNS = `
   id, first_name AS "firstName", last_name AS "lastName", email, phone,
-  address, role, is_active AS "isActive", created_at AS "createdAt"
+  address, role, is_active AS "isActive", email_verified AS "emailVerified", created_at AS "createdAt"
 `;
 
 async function create({ firstName, lastName, email, phone, passwordHash }) {
@@ -78,6 +78,14 @@ async function getAiBriefing(id) {
   return result.rows[0]?.aiBriefing || null;
 }
 
+async function markEmailVerified(id) {
+  const result = await query(
+    `UPDATE users SET email_verified = true, updated_at = NOW() WHERE id = $1 RETURNING ${PUBLIC_COLUMNS}`,
+    [id]
+  );
+  return result.rows[0];
+}
+
 module.exports = {
   create,
   findByEmail,
@@ -88,5 +96,6 @@ module.exports = {
   setActiveStatus,
   findAll,
   updateAiBriefing,
-  getAiBriefing
+  getAiBriefing,
+  markEmailVerified
 };

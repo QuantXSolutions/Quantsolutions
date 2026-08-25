@@ -2,6 +2,7 @@ const { createClient } = require('@supabase/supabase-js');
 
 const IMAGE_BUCKET = 'tokenized-asset-images';
 const DOC_BUCKET = 'tokenized-asset-docs';
+const KYC_BUCKET = 'kyc-documents';
 
 let client = null;
 
@@ -57,4 +58,25 @@ async function getSignedDocUrl(storagePath, expiresInSeconds = 60 * 10) {
   return data.signedUrl;
 }
 
-module.exports = { uploadImage, uploadDoc, getSignedDocUrl };
+module.exports = { uploadImage, uploadDoc, getSignedDocUrl, uploadKycDocument, getSignedKycUrl };
+
+async function uploadKycDocument(fileBuffer, originalName, userId, label) {
+  const supabase = getClient();
+  const path = `${userId}/${label}-${Date.now()}.${extensionFor(originalName)}`;
+
+  const { error } = await supabase.storage
+    .from(KYC_BUCKET)
+    .upload(path, fileBuffer, { upsert: true });
+  if (error) throw new Error(`KYC document upload failed: ${error.message}`);
+
+  return path;
+}
+
+async function getSignedKycUrl(storagePath, expiresInSeconds = 60 * 10) {
+  const supabase = getClient();
+  const { data, error } = await supabase.storage
+    .from(KYC_BUCKET)
+    .createSignedUrl(storagePath, expiresInSeconds);
+  if (error) throw new Error(`Unable to sign KYC document URL: ${error.message}`);
+  return data.signedUrl;
+}

@@ -30,6 +30,7 @@ const {
   rejectPurchase
 } = require('../controllers/tokenizedAssetPurchaseController');
 const { assetValidator } = require('../validators/tokenizedAssetValidator');
+const { listAdminKyc, getAdminKycDetail, approveKyc, rejectKyc } = require('../controllers/kycController');
 const { success, failure } = require('../utils/apiResponse');
 const validateRequest = require('../middleware/validateRequest');
 const authMiddleware = require('../middleware/authMiddleware');
@@ -213,5 +214,11 @@ router.delete('/tokenized-assets/:id', removeAsset);
 router.get('/tokenized-asset-purchases', listAdminPurchases);
 router.put('/tokenized-asset-purchases/:id/approve', approvePurchase);
 router.put('/tokenized-asset-purchases/:id/reject', rejectPurchase);
+
+// KYC review.
+router.get('/kyc', listAdminKyc);
+router.get('/kyc/:id', getAdminKycDetail);
+router.put('/kyc/:id/approve', approveKyc);
+router.put('/kyc/:id/reject', rejectKyc);
 
 module.exports = router;

@@ -26,7 +26,11 @@ import {
   deleteTokenizedAssetRequest,
   getAdminTokenizedPurchasesRequest,
   approveTokenizedPurchaseRequest,
-  rejectTokenizedPurchaseRequest
+  rejectTokenizedPurchaseRequest,
+  getAdminKycListRequest,
+  getAdminKycDetailRequest,
+  approveKycRequest,
+  rejectKycRequest
 } from '../api/adminApi.js';
 import { getInvestmentsRequest } from '../api/investmentApi.js';
 import { formatCurrency } from '../utils/formatCurrency.js';
@@ -1163,6 +1167,169 @@ function TokenizedPurchasesTab() {
   );
 }
 
+function KycReviewTab() {
+  const [submissions, setSubmissions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState(null);
+  const [detail, setDetail] = useState(null);
+  const [notes, setNotes] = useState('');
+  const [acting, setActing] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  const load = async () => {
+    setLoading(true);
+    try {
+      const { data } = await getAdminKycListRequest();
+      setSubmissions(data.submissions || []);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const openDetail = async (submission) => {
+    setSelected(submission);
+    setDetail(null);
+    setNotes('');
+    try {
+      const { data } = await getAdminKycDetailRequest(submission.id);
+      setDetail(data.submission);
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to load submission documents.' });
+    }
+  };
+
+  const handleDecision = async (action) => {
+    setActing(true);
+    try {
+      if (action === 'approve') await approveKycRequest(selected.id, notes);
+      else await rejectKycRequest(selected.id, notes);
+      setMessage({ type: 'success', text: `KYC ${action}d.` });
+      setSelected(null);
+      setDetail(null);
+      load();
+    } catch (err) {
+      setMessage({ type: 'error', text: 'Unable to update this submission.' });
+    } finally {
+      setActing(false);
+    }
+  };
+
+  if (loading) return <Loader label="Loading KYC submissions..." />;
+
+  if (selected) {
+    return (
+      <div>
+        <button onClick={() => setSelected(null)} className="mb-4 text-sm text-gray-400 hover:underline">
+          &larr; Back to list
+        </button>
+        {message && (
+          <div className="mb-4">
+            <Alert variant={message.type} onClose={() => setMessage(null)}>
+              {message.text}
+            </Alert>
+          </div>
+        )}
+        {!detail ? (
+          <Loader label="Loading documents..." />
+        ) : (
+          <div className="space-y-5">
+            <div>
+              <p className="text-sm font-medium text-white">
+                {detail.clientFirstName} {detail.clientLastName}
+              </p>
+              <p className="text-xs text-gray-500">{detail.clientEmail}</p>
+              <p className="mt-2 text-sm text-gray-400 capitalize">
+                {detail.idType?.replace('_', ' ')} &middot; {detail.idNumber}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <p className="mb-2 text-xs text-gray-500">Front of ID</p>
+                <a href={detail.documentFrontUrl} target="_blank" rel="noreferrer">
+                  <img src={detail.documentFrontUrl} alt="Front of ID" className="rounded-lg border border-white/10" />
+                </a>
+              </div>
+              {detail.documentBackUrl && (
+                <div>
+                  <p className="mb-2 text-xs text-gray-500">Back of ID</p>
+                  <a href={detail.documentBackUrl} target="_blank" rel="noreferrer">
+                    <img src={detail.documentBackUrl} alt="Back of ID" className="rounded-lg border border-white/10" />
+                  </a>
+                </div>
+              )}
+              {detail.selfieUrl && (
+                <div>
+                  <p className="mb-2 text-xs text-gray-500">Selfie</p>
+                  <a href={detail.selfieUrl} target="_blank" rel="noreferrer">
+                    <img src={detail.selfieUrl} alt="Selfie" className="rounded-lg border border-white/10" />
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="label-field">Notes (shown to client if rejected)</label>
+              <textarea
+                rows={3}
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="input-field resize-none"
+                placeholder="Optional"
+              />
+            </div>
+
+            {detail.status === 'pending' && (
+              <div className="flex gap-2">
+                <Button onClick={() => handleDecision('approve')} disabled={acting}>
+                  Approve
+                </Button>
+                <Button variant="outline" onClick={() => handleDecision('reject')} disabled={acting}>
+                  Reject
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {message && (
+        <div className="mb-4">
+          <Alert variant={message.type} onClose={() => setMessage(null)}>
+            {message.text}
+          </Alert>
+        </div>
+      )}
+      <div className="space-y-3">
+        {submissions.map((s) => (
+          <button
+            key={s.id}
+            onClick={() => openDetail(s)}
+            className="flex w-full items-center justify-between rounded-lg border border-white/10 p-4 text-left hover:bg-white/5"
+          >
+            <div>
+              <p className="text-sm text-white">{s.clientFirstName} {s.clientLastName}</p>
+              <p className="text-xs text-gray-500">{s.clientEmail}</p>
+            </div>
+            <span className="text-xs capitalize text-gray-400">{s.status}</span>
+          </button>
+        ))}
+        {submissions.length === 0 && (
+          <p className="text-sm text-gray-500">No KYC submissions yet.</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function AdminDashboardPage() {
   const [activeTab, setActiveTab] = useState('deposits');
   const [deposits, setDeposits] = useState([]);
@@ -1251,7 +1418,8 @@ function AdminDashboardPage() {
     { key: 'plan-performance', label: 'Plan Performance' },
     { key: 'client-briefings', label: 'Client Details' },
     { key: 'tokenized-assets', label: 'Tokenized Assets' },
-    { key: 'tokenized-purchases', label: 'Tokenized Purchases' }
+    { key: 'tokenized-purchases', label: 'Tokenized Purchases' },
+    { key: 'kyc-review', label: 'KYC Review' }
   ];
 
   return (
@@ -1331,6 +1499,7 @@ function AdminDashboardPage() {
         {activeTab === 'client-briefings' && <ClientDetailsTab />}
         {activeTab === 'tokenized-assets' && <TokenizedAssetsTab />}
         {activeTab === 'tokenized-purchases' && <TokenizedPurchasesTab />}
+        {activeTab === 'kyc-review' && <KycReviewTab />}
       </Card>
     </div>
   );

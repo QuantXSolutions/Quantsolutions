@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import DashboardLayout from '../components/layout/DashboardLayout.jsx';
 import Card from '../components/common/Card.jsx';
 import Input from '../components/common/Input.jsx';
@@ -158,11 +159,22 @@ function ProfilePage() {
   return (
     <DashboardLayout>
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-brand-black">Profile Settings</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
+        <p className="mt-1 text-sm text-white/50">
           Manage your personal information and account security.
         </p>
       </div>
+
+      <Link
+        to="/dashboard/kyc"
+        className="mb-8 flex items-center justify-between rounded-2xl border border-white/10 bg-app-surface p-5 transition-colors hover:bg-white/5"
+      >
+        <div>
+          <p className="text-sm font-medium text-brand-yellow">Required to invest</p>
+          <p className="mt-1 text-base text-white">Identity Verification (KYC)</p>
+        </div>
+        <span className="text-sm font-medium text-white/50">Go &rarr;</span>
+      </Link>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card title="Personal Information">

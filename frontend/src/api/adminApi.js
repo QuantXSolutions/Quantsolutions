@@ -63,3 +63,13 @@ export const approveTokenizedPurchaseRequest = (id) =>
 
 export const rejectTokenizedPurchaseRequest = (id) =>
   axiosClient.put(`/admin/tokenized-asset-purchases/${id}/reject`);
+
+export const getAdminKycListRequest = () => axiosClient.get('/admin/kyc');
+
+export const getAdminKycDetailRequest = (id) => axiosClient.get(`/admin/kyc/${id}`);
+
+export const approveKycRequest = (id, notes) =>
+  axiosClient.put(`/admin/kyc/${id}/approve`, { notes });
+
+export const rejectKycRequest = (id, notes) =>
+  axiosClient.put(`/admin/kyc/${id}/reject`, { notes });

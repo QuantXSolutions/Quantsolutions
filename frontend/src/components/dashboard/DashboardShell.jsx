@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { LayoutDashboard, TrendingUp, ArrowDownToLine, ArrowUpFromLine, Settings, ShieldCheck } from 'lucide-react';
 
 // Exactly these 5 items, in this order. Deposits and Withdrawals are
@@ -22,9 +22,9 @@ function DesktopSidebar({ user }) {
   return (
     <aside className="fixed left-0 top-0 hidden h-screen w-60 flex-col bg-brand-black md:flex">
       <div className="px-6 py-6">
-        <span className="font-display text-lg font-medium text-white">
+        <Link to="/" className="font-display text-lg font-medium text-white">
           Quant<span className="text-brand-yellow">X</span>
-        </span>
+        </Link>
       </div>
       <nav className="flex flex-1 flex-col gap-1 px-3">
         {navItems.map(({ to, label, icon: Icon, end }) => (
@@ -61,9 +61,9 @@ function DesktopSidebar({ user }) {
 function MobileTopBar({ user }) {
   return (
     <div className="flex items-center justify-between bg-brand-black px-5 py-4 md:hidden">
-      <span className="font-display text-base font-medium text-white">
+      <Link to="/" className="font-display text-base font-medium text-white">
         Quant<span className="text-brand-yellow">X</span>
-      </span>
+      </Link>
       {user?.role === 'admin' ? (
         <NavLink
           to="/admin"

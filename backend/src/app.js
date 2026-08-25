@@ -18,6 +18,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const userInvestmentRoutes = require('./routes/userInvestmentRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const tokenizedAssetRoutes = require('./routes/tokenizedAssetRoutes');
+const kycRoutes = require('./routes/kycRoutes');
 
 const app = express();
 
@@ -62,6 +63,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/user-investments', userInvestmentRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/tokenized-assets', tokenizedAssetRoutes);
+app.use('/api/kyc', kycRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Resource not found.' });

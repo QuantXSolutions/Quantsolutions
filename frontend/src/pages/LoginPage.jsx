@@ -39,6 +39,10 @@ function LoginPage() {
       const redirectTo = location.state?.from?.pathname || '/dashboard';
       navigate(redirectTo, { replace: true });
     } catch (error) {
+      if (error.response?.data?.requiresVerification) {
+        navigate(`/verify-email?email=${encodeURIComponent(error.response.data.email || form.email)}`);
+        return;
+      }
       setServerError(
         error.response?.data?.message || 'Invalid credentials. Please try again.'
       );

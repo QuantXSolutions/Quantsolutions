@@ -22,4 +22,24 @@ const changePasswordValidator = [
     .withMessage('New password must be at least 8 characters long.')
 ];
 
-module.exports = { registerValidator, loginValidator, changePasswordValidator };
+const verifyEmailValidator = [
+  body('email').trim().isEmail().withMessage('A valid email address is required.').normalizeEmail(),
+  body('code')
+    .trim()
+    .isLength({ min: 6, max: 6 })
+    .withMessage('Verification code must be 6 digits.')
+    .isNumeric()
+    .withMessage('Verification code must be 6 digits.')
+];
+
+const resendOtpValidator = [
+  body('email').trim().isEmail().withMessage('A valid email address is required.').normalizeEmail()
+];
+
+module.exports = {
+  registerValidator,
+  loginValidator,
+  changePasswordValidator,
+  verifyEmailValidator,
+  resendOtpValidator
+};

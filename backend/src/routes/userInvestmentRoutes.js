@@ -3,12 +3,13 @@ const { selectPlan, getMySelections } = require('../controllers/userInvestmentCo
 const { selectPlanValidator } = require('../validators/userInvestmentValidator');
 const validateRequest = require('../middleware/validateRequest');
 const authMiddleware = require('../middleware/authMiddleware');
+const requireInvestmentEligibility = require('../middleware/requireInvestmentEligibility');
 
 const router = express.Router();
 
 router.use(authMiddleware);
 
 router.get('/mine', getMySelections);
-router.post('/', selectPlanValidator, validateRequest, selectPlan);
+router.post('/', requireInvestmentEligibility, selectPlanValidator, validateRequest, selectPlan);
 
 module.exports = router;

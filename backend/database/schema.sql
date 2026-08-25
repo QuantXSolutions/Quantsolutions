@@ -425,3 +425,43 @@ ALTER TABLE tokenized_asset_purchases ADD CONSTRAINT tap_status_check
 
 CREATE INDEX IF NOT EXISTS idx_tap_user_id ON tokenized_asset_purchases (user_id);
 CREATE INDEX IF NOT EXISTS idx_tap_asset_id ON tokenized_asset_purchases (asset_id);
+
+-- =========================================================
+-- Email verification (OTP) and KYC document review, gating
+-- investment actions (plan selection, tokenized asset purchase).
+-- =========================================================
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT false;
+
+CREATE TABLE IF NOT EXISTS otp_codes (
+  id         UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id    UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  code_hash  VARCHAR(255) NOT NULL,
+  purpose    VARCHAR(50) NOT NULL,
+  expires_at TIMESTAMPTZ NOT NULL,
+  attempts   INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_otp_codes_user_purpose ON otp_codes (user_id, purpose);
+
+CREATE TABLE IF NOT EXISTS kyc_submissions (
+  id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id               UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+  id_type               VARCHAR(30) NOT NULL,
+  id_number             VARCHAR(100) NOT NULL,
+  document_front_path   TEXT NOT NULL,
+  document_back_path    TEXT,
+  selfie_path           TEXT,
+  status                VARCHAR(20) NOT NULL DEFAULT 'pending',
+  admin_notes           TEXT,
+  reviewed_at           TIMESTAMPTZ,
+  created_at            TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at            TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE kyc_submissions DROP CONSTRAINT IF EXISTS kyc_submissions_status_check;
+ALTER TABLE kyc_submissions ADD CONSTRAINT kyc_submissions_status_check
+  CHECK (status IN ('pending', 'approved', 'rejected'));
+
+ALTER TABLE kyc_submissions DROP CONSTRAINT IF EXISTS kyc_submissions_id_type_check;
+ALTER TABLE kyc_submissions ADD CONSTRAINT kyc_submissions_id_type_check
+  CHECK (id_type IN ('passport', 'national_id', 'drivers_license'));
