@@ -443,6 +443,15 @@ CREATE TABLE IF NOT EXISTS otp_codes (
 );
 CREATE INDEX IF NOT EXISTS idx_otp_codes_user_purpose ON otp_codes (user_id, purpose);
 
+-- Accounts that predate this feature were never sent a verification code
+-- in the first place, so it would be wrong to lock them out retroactively.
+-- Only accounts that actually went through the real OTP flow (and either
+-- verified successfully or still have a pending/expired code) are held
+-- to the requirement. Safe to re-run: only ever flips false -> true.
+UPDATE users SET email_verified = true
+WHERE email_verified = false
+  AND id NOT IN (SELECT DISTINCT user_id FROM otp_codes);
+
 CREATE TABLE IF NOT EXISTS kyc_submissions (
   id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id               UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
